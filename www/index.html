@@ -746,6 +746,246 @@ canvas{height:208px}
 .perk{font-size:10.5px;padding:2px 6px}
 .mode-foot{padding-top:7px;font-size:12px}
 .home-kz{padding:8px 10px}
+/* =====================================================================
+ * v2.8 PRO CYBERPUNK NEON TRADING ARENA UI
+ * ===================================================================== */
+:root[data-theme="dark"], :root:not([data-theme="light"]){
+  --bg:#060a14;--card:#0c1324;--el:#111c33;--tx:#f1f5f9;--mut:#8ba3c7;--bd:rgba(56,189,248,.22);
+  --up:#00f59b;--up-bg:rgba(0,245,155,.14);--dn:#ff3b6b;--dn-bg:rgba(255,59,107,.15);
+  --ac:#38bdf8;--ac-bg:rgba(56,189,248,.16);--hl:#fbbf24;--hl-bg:rgba(251,191,36,.16);
+  --sh:0 8px 26px rgba(0,0,0,.52);
+}
+body{
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(circle at 15% 10%,rgba(0,245,155,.10),transparent 38%),
+    radial-gradient(circle at 85% 15%,rgba(168,85,247,.13),transparent 42%),
+    linear-gradient(rgba(56,189,248,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(56,189,248,.035) 1px,transparent 1px);
+  background-size:100% 100%,100% 100%,28px 28px,28px 28px;
+  background-attachment:fixed;
+}
+:root[data-theme="light"] body{
+  background-image:none;
+}
+
+/* Neon Cyberpunk Header & Hero */
+.hud{
+  background:rgba(12,19,36,.78);backdrop-filter:blur(10px);
+  border:1px solid rgba(56,189,248,.24);border-radius:14px;
+  padding:7px 9px;margin-bottom:8px;box-shadow:0 4px 18px rgba(0,0,0,.35);
+}
+:root[data-theme="light"] .hud{background:var(--card);border-color:var(--bd);box-shadow:var(--sh)}
+.brand-t{
+  font-size:15.5px;font-weight:900;letter-spacing:.7px;text-transform:uppercase;
+  background:linear-gradient(90deg,#38bdf8,#00f59b,#c084fc);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.ico-btn{
+  background:rgba(17,28,51,.88);border:1px solid rgba(56,189,248,.28);color:var(--tx);
+}
+:root[data-theme="light"] .ico-btn{background:var(--el);border-color:var(--bd)}
+
+.strip{gap:6px;margin-bottom:9px}
+.stat-pill{
+  background:rgba(12,19,36,.82);backdrop-filter:blur(8px);
+  border:1px solid rgba(56,189,248,.22);border-radius:11px;padding:6px 9px;
+}
+:root[data-theme="light"] .stat-pill{background:var(--card);border-color:var(--bd)}
+
+/* Cyberpunk Home Lobby: Clean Visual Mode Cards (Zero Text Clutter) */
+.home-welcome{display:none}
+.home-sec{gap:10px}
+.mode-card{
+  display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:16px;
+  background:rgba(12,19,36,.86);backdrop-filter:blur(10px);
+  position:relative;overflow:hidden;
+}
+:root[data-theme="light"] .mode-card{background:var(--card)}
+.mode-card.easy{
+  border:1.5px solid rgba(0,245,155,.68);
+  box-shadow:0 0 18px rgba(0,245,155,.16),inset 0 0 22px rgba(0,245,155,.07);
+  background:linear-gradient(115deg,rgba(7,16,30,.95) 38%,rgba(0,245,155,.16));
+}
+.mode-card.hard{
+  border:1.5px solid rgba(255,59,107,.72);
+  box-shadow:0 0 18px rgba(255,59,107,.18),inset 0 0 22px rgba(255,59,107,.08);
+  background:linear-gradient(115deg,rgba(16,10,22,.95) 38%,rgba(255,59,107,.18));
+}
+.mode-card.endless{
+  border:1.5px solid rgba(192,132,252,.72);
+  box-shadow:0 0 18px rgba(168,85,247,.20),inset 0 0 22px rgba(56,189,248,.09);
+  background:linear-gradient(115deg,rgba(13,10,30,.95) 38%,rgba(168,85,247,.20) 72%,rgba(56,189,248,.18));
+}
+:root[data-theme="light"] .mode-card.easy{background:linear-gradient(115deg,#ffffff 45%,rgba(22,163,74,.14))}
+:root[data-theme="light"] .mode-card.hard{background:linear-gradient(115deg,#ffffff 45%,rgba(220,38,38,.14))}
+:root[data-theme="light"] .mode-card.endless{background:linear-gradient(115deg,#ffffff 45%,rgba(168,85,247,.15))}
+
+.mc-art{
+  width:118px;height:76px;border-radius:11px;flex-shrink:0;overflow:hidden;
+  background:rgba(4,8,18,.78);border:1px solid rgba(255,255,255,.09);
+  display:flex;align-items:center;justify-content:center;
+}
+.mc-art svg{width:100%;height:100%;display:block}
+.mc-info{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:3px}
+.mc-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.mode-name{font-size:16px;font-weight:900;letter-spacing:.3px;text-transform:uppercase;line-height:1.1}
+.mode-card.easy .mode-name{color:#00f59b;text-shadow:0 0 12px rgba(0,245,155,.35)}
+.mode-card.hard .mode-name{color:#ff5c82;text-shadow:0 0 12px rgba(255,59,107,.35)}
+.mode-card.endless .mode-name{color:#c084fc;text-shadow:0 0 12px rgba(192,132,252,.35)}
+:root[data-theme="light"] .mode-card.easy .mode-name{color:#15803d;text-shadow:none}
+:root[data-theme="light"] .mode-card.hard .mode-name{color:#b91c1c;text-shadow:none}
+:root[data-theme="light"] .mode-card.endless .mode-name{color:#7e22ce;text-shadow:none}
+
+.mode-sub{font-size:11.5px;font-weight:800;color:var(--tx);opacity:.88;margin:0}
+.mc-meta{font-size:11px;font-weight:700;color:var(--mut);display:flex;align-items:center;justify-content:space-between;gap:4px;margin-top:2px}
+.mode-desc,.mode-perks,.mode-foot{display:none!important}
+.mc-prog{height:5px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:3px}
+.mc-prog .prog-fill{height:100%;background:linear-gradient(90deg,#38bdf8,#00f59b)}
+
+.quick-grid{gap:6px}
+.q-tile{
+  background:rgba(12,19,36,.82);border:1px solid rgba(56,189,248,.22);border-radius:12px;
+  padding:8px 4px;
+}
+:root[data-theme="light"] .q-tile{background:var(--card);border-color:var(--bd)}
+.home-kz{
+  background:rgba(12,19,36,.82);border:1px solid rgba(56,189,248,.24);border-radius:12px;
+}
+:root[data-theme="light"] .home-kz{background:var(--card);border-color:var(--bd)}
+
+/* Glassmorphic Bottom Nav Dock */
+.nav{
+  background:rgba(8,14,28,.90);backdrop-filter:blur(14px);
+  border-top:1px solid rgba(56,189,248,.28);
+}
+:root[data-theme="light"] .nav{background:var(--card);border-top-color:var(--bd)}
+.nav-btn.on{
+  color:#38bdf8;background:rgba(56,189,248,.16);
+  box-shadow:inset 0 0 10px rgba(56,189,248,.18);
+}
+
+/* Pro Cyberpunk Play Arena */
+.play-bar{
+  background:rgba(12,19,36,.86);backdrop-filter:blur(10px);
+  border:1px solid rgba(56,189,248,.28);border-radius:12px;
+  padding:6px 8px;margin-bottom:7px;box-shadow:0 4px 16px rgba(0,0,0,.35);
+}
+:root[data-theme="light"] .play-bar{background:var(--card);border-color:var(--bd)}
+.back-btn{
+  background:rgba(17,28,51,.9);border-color:rgba(56,189,248,.3);box-shadow:none;
+}
+#cvCard{
+  background:rgba(10,16,30,.90);border:1.5px solid rgba(56,189,248,.30);
+  box-shadow:0 0 22px rgba(56,189,248,.10);
+}
+:root[data-theme="light"] #cvCard{background:var(--card);border-color:var(--bd);box-shadow:var(--sh)}
+.cv-wrap{
+  background:#060b16;border:1px solid rgba(56,189,248,.24);
+}
+:root[data-theme="light"] .cv-wrap{background:var(--bg);border-color:var(--bd)}
+
+/* Pro Esports Order Panel */
+#choose{
+  background:rgba(12,19,36,.88);border:1.5px solid rgba(56,189,248,.28);
+  border-radius:14px;padding:9px 10px;box-shadow:0 6px 20px rgba(0,0,0,.38);
+}
+:root[data-theme="light"] #choose{background:var(--card);border-color:var(--bd);box-shadow:var(--sh)}
+.r-pill{
+  background:rgba(17,28,51,.9);border:1px solid rgba(251,191,36,.35);color:var(--tx);
+}
+.r-pill.on{
+  background:linear-gradient(135deg,#f59e0b,#d97706);border-color:#fbbf24;color:#0b0e14;font-weight:900;
+  box-shadow:0 0 12px rgba(251,191,36,.35);
+}
+.btn.buy{
+  background:linear-gradient(135deg,#059669,#00c878);
+  border:1.5px solid #00f59b;box-shadow:0 0 16px rgba(0,245,155,.32);
+  text-transform:uppercase;letter-spacing:.5px;
+}
+.btn.sell{
+  background:linear-gradient(135deg,#be123c,#ef2354);
+  border:1.5px solid #ff5c82;box-shadow:0 0 16px rgba(255,59,107,.32);
+  text-transform:uppercase;letter-spacing:.5px;
+}
+.btn.next{
+  background:linear-gradient(135deg,#0284c7,#6366f1);
+  border:1.5px solid #38bdf8;box-shadow:0 0 16px rgba(56,189,248,.32);
+}
+
+/* Live Order LED Status Strip */
+.pnl-led{
+  margin-top:7px;padding:6px 10px;border-radius:9px;
+  background:rgba(6,10,20,.88);border:1px solid rgba(56,189,248,.24);
+  font-size:11.5px;font-weight:800;text-align:center;letter-spacing:.3px;
+  color:var(--mut);font-variant-numeric:tabular-nums;
+}
+.pnl-led.pos{color:#00f59b;border-color:rgba(0,245,155,.45);box-shadow:inset 0 0 12px rgba(0,245,155,.12)}
+.pnl-led.neg{color:#ff3b6b;border-color:rgba(255,59,107,.45);box-shadow:inset 0 0 12px rgba(255,59,107,.12)}
+
+.res-card{
+  background:rgba(12,19,36,.92);border:1.5px solid rgba(56,189,248,.32);
+}
+:root[data-theme="light"] .res-card{background:var(--card);border-color:var(--bd)}
+/* v2.9 Panoramic Macro Wave View & Dynamic Canvas Height */
+#cvWrap #cv{height:292px;transition:height .22s ease}
+#tabPlay.has-res #cvWrap #cv{height:202px}
+#cvWrap #fxCv{height:100%!important;transition:none!important}
+.chart-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  margin-bottom:5px;
+}
+.chart-bar .q{margin:0;flex:1;min-width:0;font-size:12px}
+.chart-togs{display:flex;gap:4px;flex-shrink:0}
+.ctog{
+  font-size:10.5px;font-weight:800;padding:3px 7px;border-radius:7px;
+  border:1px solid rgba(56,189,248,.28);background:rgba(17,28,51,.85);color:var(--mut);
+  cursor:pointer;white-space:nowrap;
+}
+.ctog.on{background:rgba(56,189,248,.2);color:#38bdf8;border-color:#38bdf8}
+:root[data-theme="light"] .ctog{background:var(--el);border-color:var(--bd)}
+:root[data-theme="light"] .ctog.on{background:var(--ac-bg);color:var(--ac);border-color:var(--ac)}
+/* v2.9.3 Panoramic Library Diagrams & Tap-to-Zoom Lightbox */
+.ill-box{
+  position:relative;cursor:zoom-in;padding:4px;border-radius:12px;
+  background:#070d1c;border:1px solid rgba(56,189,248,.28);
+  box-shadow:inset 0 0 18px rgba(56,189,248,.06);
+  transition:border-color .15s,transform .12s;
+}
+.ill-box:active{transform:scale(.99);border-color:var(--ac)}
+:root[data-theme="light"] .ill-box{background:var(--bg);border-color:var(--bd);box-shadow:none}
+.ill-zoom-hint{
+  position:absolute;top:7px;right:7px;pointer-events:none;
+  font-size:10px;font-weight:800;padding:2px 6px;border-radius:6px;
+  background:rgba(15,23,42,.75);color:#cbd5e1;border:1px solid rgba(56,189,248,.25);
+}
+.ill-modal-box{
+  width:100%;max-width:520px;background:var(--card);border:1.5px solid var(--bd);
+  border-radius:18px;padding:12px 12px 14px;box-shadow:0 16px 40px rgba(0,0,0,.55);
+  animation:popIn .18s ease;margin:auto;
+}
+.ill-modal-svg{
+  background:#070d1c;border:1px solid rgba(56,189,248,.3);border-radius:12px;
+  padding:4px;overflow:hidden;
+}
+:root[data-theme="light"] .ill-modal-svg{background:var(--bg);border-color:var(--bd)}
+.ill-modal-svg svg{width:100%;height:auto;display:block}
+/* v2.9.4 Chill Lo-Fi BGM Quick Toggle */
+.mus-mini{
+  min-width:28px;height:26px;padding:0 6px;border-radius:8px;
+  border:1px solid rgba(56,189,248,.28);background:rgba(17,28,51,.85);
+  color:var(--mut);font-size:12px;font-weight:800;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;
+  transition:transform .1s,border-color .15s,color .15s;
+}
+.mus-mini.on{color:#00f59b;border-color:rgba(0,245,155,.5);background:rgba(0,245,155,.12)}
+.mus-mini:active{transform:scale(.92)}
+:root[data-theme="light"] .mus-mini{background:var(--el);border-color:var(--bd)}
+:root[data-theme="light"] .mus-mini.on{background:var(--up-bg);color:var(--up);border-color:var(--up)}
+
+
+
+
 
 
 
@@ -825,65 +1065,97 @@ canvas{height:208px}
       <span id="homeLvBadge" style="color:var(--ac);font-weight:800">140 màn</span>
     </div>
 
-    <!-- Easy Mode Card -->
+    <!-- Easy Mode Card (Neon Cyberpunk Uptrend Chart) -->
     <button class="mode-card easy" id="btnHomeEasy">
-      <div class="mode-top">
-        <div class="mode-title-wrap">
-          <div class="mode-ico">🟢</div>
-          <div>
-            <div class="mode-name" id="easyName">Chơi thường</div>
-            <div class="mode-sub" id="easySub">Lộ trình 140 màn · Học &amp; Luyện tập</div>
-          </div>
+      <div class="mc-art" aria-hidden="true">
+        <svg viewBox="0 0 132 82">
+          <defs><linearGradient id="gE" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stop-color="#00f59b" stop-opacity=".18"/><stop offset="100%" stop-color="#38bdf8" stop-opacity=".05"/></linearGradient></defs>
+          <rect width="132" height="82" fill="url(#gE)"/>
+          <g stroke="rgba(0,245,155,.15)" stroke-width=".7"><line x1="0" y1="22" x2="132" y2="22"/><line x1="0" y1="44" x2="132" y2="44"/><line x1="0" y1="66" x2="132" y2="66"/></g>
+          <line x1="12" y1="70" x2="118" y2="14" stroke="#00f59b" stroke-width="1.8" stroke-dasharray="3,2" opacity=".75"/>
+          <polygon points="118,14 110,14 115,21" fill="#00f59b"/>
+          <g stroke-width="1.5">
+            <line x1="20" y1="54" x2="20" y2="72" stroke="#00f59b"/><rect x="17" y="58" width="6" height="10" rx="1" fill="#00f59b"/>
+            <line x1="34" y1="46" x2="34" y2="66" stroke="#00f59b"/><rect x="31" y="50" width="6" height="11" rx="1" fill="#00f59b"/>
+            <line x1="48" y1="50" x2="48" y2="68" stroke="#ff3b6b"/><rect x="45" y="54" width="6" height="9" rx="1" fill="#ff3b6b"/>
+            <line x1="62" y1="36" x2="62" y2="58" stroke="#00f59b"/><rect x="59" y="40" width="6" height="14" rx="1" fill="#00f59b"/>
+            <line x1="76" y1="30" x2="76" y2="50" stroke="#00f59b"/><rect x="73" y="34" width="6" height="11" rx="1" fill="#00f59b"/>
+            <line x1="90" y1="36" x2="90" y2="54" stroke="#ff3b6b"/><rect x="87" y="40" width="6" height="9" rx="1" fill="#ff3b6b"/>
+            <line x1="104" y1="18" x2="104" y2="42" stroke="#00f59b"/><rect x="101" y="22" width="6" height="15" rx="1" fill="#00f59b"/>
+          </g>
+        </svg>
+      </div>
+      <div class="mc-info">
+        <div class="mc-top">
+          <div class="mode-name" id="easyName">Chơi thường</div>
+          <span class="diff-tag easy" id="easyTag">DỄ</span>
         </div>
-        <span class="diff-tag easy" id="easyTag">DỄ</span>
+        <div class="mode-sub" id="easySub">140 Màn · Price Action &amp; SMC</div>
+        <div class="mc-prog"><div class="prog-fill" id="homeEasyFill" style="width:0%"></div></div>
+        <div class="mc-meta"><span id="homeEasyProg">Màn #1 · 0/140</span><span class="mode-go" id="easyGo">CHƠI →</span></div>
       </div>
-      <div class="mode-desc" id="easyDesc">Hiển thị tên mô hình, cho phép dùng Gợi ý 💡, không mất mạng và có thể chơi lại thoải mái để nắm chắc từng thiết lập.</div>
-      <div class="mode-perks" id="easyPerks"></div>
-      <div class="prog-bar" style="margin:0 0 9px"><div class="prog-fill" id="homeEasyFill" style="width:0%"></div></div>
-      <div class="mode-foot">
-        <span id="homeEasyProg">Tiếp tục Màn #1 · 0/140</span>
-        <span class="mode-go" id="easyGo">Vào chơi →</span>
-      </div>
+      <span class="mode-desc" id="easyDesc"></span><span class="mode-perks" id="easyPerks"></span>
     </button>
 
-    <!-- Hard Mode Card -->
+    <!-- Hard Mode Card (Neon Crossed Bull/Bear Candles Arena) -->
     <button class="mode-card hard" id="btnHomeHard">
-      <div class="mode-top">
-        <div class="mode-title-wrap">
-          <div class="mode-ico">⚔️</div>
-          <div>
-            <div class="mode-name" id="hardName">Đấu trường</div>
-            <div class="mode-sub" id="hardSub">Sinh tồn 3 tim · Tốc độ 60s (Blitz)</div>
-          </div>
+      <div class="mc-art" aria-hidden="true">
+        <svg viewBox="0 0 132 82">
+          <defs><linearGradient id="gH" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ff3b6b" stop-opacity=".22"/><stop offset="100%" stop-color="#f59e0b" stop-opacity=".08"/></linearGradient></defs>
+          <rect width="132" height="82" fill="url(#gH)"/>
+          <polyline points="6,54 22,42 36,60 52,30 68,52 86,24 102,48 124,20" fill="none" stroke="#fbbf24" stroke-width="1.3" opacity=".55"/>
+          <g transform="translate(66,41)">
+            <g transform="rotate(-38)">
+              <line x1="0" y1="-34" x2="0" y2="34" stroke="#00f59b" stroke-width="2.5"/>
+              <rect x="-6" y="-20" width="12" height="40" rx="3" fill="#00f59b" opacity=".92"/>
+            </g>
+            <g transform="rotate(38)">
+              <line x1="0" y1="-34" x2="0" y2="34" stroke="#ff3b6b" stroke-width="2.5"/>
+              <rect x="-6" y="-20" width="12" height="40" rx="3" fill="#ff3b6b" opacity=".92"/>
+            </g>
+            <circle cx="0" cy="0" r="5" fill="#fde047" opacity=".9"/>
+          </g>
+        </svg>
+      </div>
+      <div class="mc-info">
+        <div class="mc-top">
+          <div class="mode-name" id="hardName">Đấu trường</div>
+          <span class="diff-tag hard" id="hardTag">KHÓ</span>
         </div>
-        <span class="diff-tag hard" id="hardTag">KHÓ</span>
+        <div class="mode-sub" id="hardSub">Sinh tồn 3 ❤️ · Blitz 60s ⚡</div>
+        <div class="mc-meta"><span id="homeHardRec">🏆 0 · ⚡ 0</span><span class="mode-go" id="hardGo">CHIẾN →</span></div>
       </div>
-      <div class="mode-desc" id="hardDesc">Biểu đồ ngẫu nhiên, ẩn hoàn toàn tên mô hình và khóa Gợi ý để thử thách thực lực đọc nến thực chiến. Thưởng điểm chuỗi &amp; XP cao!</div>
-      <div class="mode-perks" id="hardPerks"></div>
-      <div class="mode-foot">
-        <span id="homeHardRec">🏆 Sinh tồn: 0 · ⚡ Blitz: 0</span>
-        <span class="mode-go" id="hardGo">Thử thách →</span>
-      </div>
+      <span class="mode-desc" id="hardDesc"></span><span class="mode-perks" id="hardPerks"></span>
     </button>
 
-    <!-- Endless Real-Market Chart Card -->
+    <!-- Endless Mode Card (Neon Infinity Candlestick Chart) -->
     <button class="mode-card endless" id="btnHomeEndless">
-      <div class="mode-top">
-        <div class="mode-title-wrap">
-          <div class="mode-ico">♾️</div>
-          <div>
-            <div class="mode-name" id="endlessName">Biểu đồ Vô tận</div>
-            <div class="mode-sub" id="endlessSub">XAUUSD · BTCUSD · EURUSD (Nến sinh thực tế)</div>
-          </div>
+      <div class="mc-art" aria-hidden="true">
+        <svg viewBox="0 0 132 82">
+          <defs>
+            <linearGradient id="gInf" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#c084fc"/><stop offset="100%" stop-color="#38bdf8"/>
+            </linearGradient>
+          </defs>
+          <rect width="132" height="82" fill="rgba(168,85,247,.10)"/>
+          <g opacity=".65">
+            <rect x="18" y="34" width="4" height="16" fill="#00f59b"/><rect x="28" y="28" width="4" height="22" fill="#00f59b"/>
+            <rect x="38" y="38" width="4" height="15" fill="#ff3b6b"/><rect x="88" y="36" width="4" height="16" fill="#ff3b6b"/>
+            <rect x="98" y="26" width="4" height="20" fill="#00f59b"/><rect x="108" y="18" width="4" height="24" fill="#00f59b"/>
+          </g>
+          <path d="M 38 41 C 38 24, 58 24, 66 41 C 74 58, 94 58, 94 41 C 94 24, 74 24, 66 41 C 58 58, 38 58, 38 41 Z"
+                fill="none" stroke="url(#gInf)" stroke-width="4.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="mc-info">
+        <div class="mc-top">
+          <div class="mode-name" id="endlessName">Vô tận</div>
+          <span class="diff-tag endless" id="endlessTag">LIVE</span>
         </div>
-        <span class="diff-tag endless" id="endlessTag">VÔ TẬN</span>
+        <div class="mode-sub" id="endlessSub">XAUUSD · BTCUSD · EURUSD</div>
+        <div class="mc-meta"><span id="homeEndlessRec">♾️ Chuỗi: 0</span><span class="mode-go" id="endlessGo">MỞ CHART →</span></div>
       </div>
-      <div class="mode-desc" id="endlessDesc">Luyện phản xạ đọc thị trường không giới hạn với các mã XAUUSD, BTCUSD, EURUSD kèm VWAP &amp; Volume Profile bật/tắt tùy chọn.</div>
-      <div class="mode-perks" id="endlessPerks"></div>
-      <div class="mode-foot">
-        <span id="homeEndlessRec">♾️ Chuỗi vô tận cao nhất: 0</span>
-        <span class="mode-go" id="endlessGo">Mở chart →</span>
-      </div>
+      <span class="mode-desc" id="endlessDesc"></span><span class="mode-perks" id="endlessPerks"></span>
     </button>
 
     <!-- Quick Actions Row -->
@@ -915,6 +1187,7 @@ canvas{height:208px}
       <div class="play-mini-hud">
         <span id="miniEq">$10,000</span>
         <span id="miniStr">🔥 0</span>
+        <button class="mus-mini on" id="btnPlayMus" aria-label="Music">🎵</button>
       </div>
       <span class="play-mode-pill easy" id="playModePill">🟢 Dễ · Chơi thường</span>
     </div>
@@ -959,7 +1232,14 @@ canvas{height:208px}
           <button class="chip-btn" id="btnHint">💡 Gợi ý</button>
         </div>
       </div>
-      <p class="q" id="q"></p>
+      <div class="chart-bar">
+        <p class="q" id="q"></p>
+        <div class="chart-togs">
+          <button class="ctog on" id="btnWide">🔭 Toàn cảnh</button>
+          <button class="ctog on" id="btnWave">〰️ Sóng</button>
+          <button class="ctog on" id="btnLbl">🏷️ Nhãn</button>
+        </div>
+      </div>
       <div class="hint-box hide" id="hintBox"></div>
       <div class="cv-wrap" id="cvWrap">
         <canvas id="cv"></canvas>
@@ -982,9 +1262,10 @@ canvas{height:208px}
         </div>
       </div>
       <div class="btns">
-        <button class="btn buy" id="b1">▲ BUY (Lên)</button>
-        <button class="btn sell" id="b2">▼ SELL (Xuống)</button>
+        <button class="btn buy" id="b1">▲ MUA / BUY</button>
+        <button class="btn sell" id="b2">▼ BÁN / SELL</button>
       </div>
+      <div class="pnl-led" id="pnlLed">Sẵn sàng vào lệnh · Chọn hướng giá tiếp theo</div>
     </div>
 
     <div class="card res-card hide" id="out">
@@ -1174,8 +1455,12 @@ canvas{height:208px}
       <button class="sw on" id="swSfx" role="switch" aria-checked="true"></button>
     </div>
     <div class="set-row">
-      <div><div class="set-t" id="setMusT">Nhạc nền thư giãn</div><div class="set-s" id="setMusS">Hợp âm nhẹ WebAudio (tự dừng khi ẩn app)</div></div>
-      <button class="sw" id="swMus" role="switch" aria-checked="false"></button>
+      <div><div class="set-t" id="setMusT">Nhạc nền Lo-Fi vui tai</div><div class="set-s" id="setMusS">Giai điệu chill nhẹ nhàng (tự dừng khi ẩn app)</div></div>
+      <button class="sw on" id="swMus" role="switch" aria-checked="true"></button>
+    </div>
+    <div class="set-row">
+      <div><div class="set-t" id="setMusVolT">Âm lượng nhạc nền</div><div class="set-s" id="setMusVolS">Chỉnh độ lớn nhẹ nhàng vừa tai</div></div>
+      <button class="chip-btn" id="btnMusVol">Vừa</button>
     </div>
     <div class="set-row">
       <div><div class="set-t" id="setVibT">Rung phản hồi (Haptics)</div><div class="set-s" id="setVibS">Rung nhẹ khi chạm nút và ra kết quả</div></div>
@@ -1211,6 +1496,18 @@ canvas{height:208px}
   </div>
 </div>
 
+
+<!-- Library Diagram Zoom Lightbox -->
+<div class="modal-bg hide" id="illModal" style="align-items:center;padding:12px">
+  <div class="ill-modal-box">
+    <div class="modal-h" style="margin-bottom:8px">
+      <h2 id="illModalTitle" style="font-size:14.5px;line-height:1.3"></h2>
+      <button class="ico-btn" id="btnCloseIll" aria-label="Close">✕</button>
+    </div>
+    <div class="ill-modal-svg" id="illModalSvg"></div>
+  </div>
+</div>
+
 <!-- Browser Rewarded Ad Simulator Modal (only shown when testing outside Android) -->
 <div class="modal-bg hide" id="adSimModal" style="align-items:center;padding:18px">
   <div class="ad-sim-box">
@@ -1236,7 +1533,7 @@ const I18N={
     docTitle:"Candle Quest – Học Trading Qua Chơi",
     Q:"Nhìn biểu đồ: giá sẽ đi lên hay đi xuống tiếp?",
     kEquity:"Vốn ảo (R:R 1:2)",kStreak:"Chuỗi thắng",kProg:"Tiến độ",
-    btnBlind:"👁️ Ẩn tên",btnHint:"💡 Gợi ý",btnSkip:"Bỏ qua ⏭️",
+    btnBlind:"👁️ Ẩn tên",btnHint:"💡 Gợi ý",btnSkip:"Bỏ qua ⏭️",btnWide:"🔭 Toàn cảnh",btnZoom:"🔍 Cận cảnh",btnWave:"〰️ Sóng",btnLbl:"🏷️ Nhãn",
     tapTip:"👆 Chạm trực tiếp vào cây nến mục tiêu trên biểu đồ",
     riskLbl:"Quản lý vốn mỗi lệnh:",
     btnBuy:"▲ BUY (Lên)",btnSell:"▼ SELL (Xuống)",
@@ -1376,7 +1673,7 @@ const I18N={
     setTitle:"⚙️ Cài đặt",
     setLangT:"Ngôn ngữ / Language",setLangS:"Chuyển đổi Tiếng Việt & English",
     setSfxT:"Hiệu ứng âm thanh (SFX)",setSfxS:"Tiếng đặt lệnh, chạy nến, thắng/thua",
-    setMusT:"Nhạc nền thư giãn",setMusS:"Hợp âm nhẹ WebAudio (tự dừng khi ẩn app)",
+    setMusT:"Nhạc nền Lo-Fi vui tai",setMusS:"Giai điệu chill nhẹ nhàng (tự dừng khi ẩn app)",setMusVolT:"Âm lượng nhạc nền",setMusVolS:"Chỉnh độ lớn nhẹ nhàng vừa tai",volLow:"Nhỏ",volMid:"Vừa",volHigh:"Lớn",toastMusOn:"🎵 Đã bật nhạc nền Lo-Fi",toastMusOff:"🔇 Đã tắt nhạc nền",
     setVibT:"Rung phản hồi (Haptics)",setVibS:"Rung nhẹ khi chạm nút và ra kết quả",
     setSpdT:"Tốc độ chạy nến tương lai",setSpdS:"Nhanh hơn khi luyện tập nhiều màn",
     setThmT:"Giao diện Sáng / Tối",setThmS:"Tự động theo máy hoặc chọn cố định",
@@ -1437,7 +1734,7 @@ const I18N={
     docTitle:"Candle Quest – Learn Trading by Playing",
     Q:"Look at the chart: will price move UP or DOWN next?",
     kEquity:"Paper Equity (1:2)",kStreak:"Win Streak",kProg:"Progress",
-    btnBlind:"👁️ Blind",btnHint:"💡 Hint",btnSkip:"Skip ⏭️",
+    btnBlind:"👁️ Blind",btnHint:"💡 Hint",btnSkip:"Skip ⏭️",btnWide:"🔭 Wide",btnZoom:"🔍 Zoom",btnWave:"〰️ Waves",btnLbl:"🏷️ Labels",
     tapTip:"👆 Tap directly on the target candle on the chart",
     riskLbl:"Risk per trade:",
     btnBuy:"▲ BUY (Long)",btnSell:"▼ SELL (Short)",
@@ -1577,7 +1874,7 @@ const I18N={
     setTitle:"⚙️ Settings",
     setLangT:"Language / Ngôn ngữ",setLangS:"Switch between English & Tiếng Việt",
     setSfxT:"Sound Effects (SFX)",setSfxS:"Order clicks, candle ticks, win/loss chimes",
-    setMusT:"Ambient Background Music",setMusS:"Soft WebAudio chords (auto-pauses in background)",
+    setMusT:"Chill Lo-Fi Background Music",setMusS:"Light melodic groove (auto-pauses in background)",setMusVolT:"Music Volume",setMusVolS:"Adjust background music loudness",volLow:"Soft",volMid:"Medium",volHigh:"Loud",toastMusOn:"🎵 Lo-Fi music ON",toastMusOff:"🔇 Music OFF",
     setVibT:"Haptic Feedback",setVibS:"Light vibration on taps and trade outcomes",
     setSpdT:"Candle Replay Speed",setSpdS:"Faster playback when grinding levels",
     setThmT:"Appearance (Light / Dark)",setThmS:"Follow system or pick a fixed theme",
@@ -2324,337 +2621,447 @@ en:[
 function lessonSvg(group, idx){
   const en=curLang()==="en";
   const U="var(--up)", D="var(--dn)", A="var(--ac)", H="var(--hl)", M="var(--mut)", T_="var(--tx)", B="var(--bd)";
-  const bg=`<rect width="320" height="132" rx="8" fill="var(--card)"/>`
-    +`<g stroke="${B}" stroke-width=".6" stroke-dasharray="2,3" opacity=".55">`
-    +`<line x1="0" y1="33" x2="320" y2="33"/><line x1="0" y1="66" x2="320" y2="66"/><line x1="0" y1="99" x2="320" y2="99"/></g>`;
-  const cdl=(x,h,o,c,l,col,w=10)=>{
-    const top=Math.min(o,c), bh=Math.max(2.5,Math.abs(o-c));
-    return `<line x1="${x}" y1="${h}" x2="${x}" y2="${l}" stroke="${col}" stroke-width="1.6"/>`
-      +`<rect x="${x-w/2}" y="${top}" width="${w}" height="${bh}" rx="1.5" fill="${col}"/>`;
+
+  // Panoramic 420x192 chart canvas helpers
+  const chartBg=(withVol=true, splitX=0)=>{
+    let s=`<rect width="420" height="192" rx="9" fill="var(--card)" opacity=".92"/>`
+      +`<g stroke="${B}" stroke-width=".6" stroke-dasharray="2,3" opacity=".5">`
+      +`<line x1="8" y1="36" x2="412" y2="36"/><line x1="8" y1="72" x2="412" y2="72"/>`
+      +`<line x1="8" y1="108" x2="412" y2="108"/>`
+      +(withVol?``:`<line x1="8" y1="144" x2="412" y2="144"/>`)
+      +`<line x1="105" y1="12" x2="105" y2="${withVol?144:182}"/>`
+      +`<line x1="210" y1="12" x2="210" y2="${withVol?144:182}"/>`
+      +`<line x1="315" y1="12" x2="315" y2="${withVol?144:182}"/>`
+      +`</g>`;
+    if(withVol){
+      s+=`<line x1="8" y1="146" x2="412" y2="146" stroke="${B}" stroke-width="1"/>`
+        +`<text x="12" y="158" fill="${M}" font-size="8.5" font-weight="700" font-family="system-ui,sans-serif">VOL</text>`;
+    }
+    if(splitX){
+      s+=`<line x1="${splitX}" y1="10" x2="${splitX}" y2="184" stroke="${B}" stroke-width="1.2" stroke-dasharray="4,3"/>`;
+    }
+    return s;
   };
-  const vol=(x,vh,col,w=10,op=.55)=>`<rect x="${x-w/2}" y="${124-vh}" width="${w}" height="${vh}" rx="1" fill="${col}" opacity="${op}"/>`;
+
+  // Draw single candle: [x, h, o, c, l, volH(optional), volCol(optional)]
+  const cdl=(x,h,o,c,l,w=9)=>{
+    const bull=c<=o, col=bull?U:D;
+    const top=Math.min(o,c), bh=Math.max(2.5,Math.abs(o-c));
+    return `<line x1="${x}" y1="${h}" x2="${x}" y2="${l}" stroke="${col}" stroke-width="1.5"/>`
+      +`<rect x="${x-w/2}" y="${top}" width="${w}" height="${bh}" rx="1.4" fill="${col}"/>`;
+  };
+  const vol=(x,vh,col,w=9,op=.6)=>`<rect x="${x-w/2}" y="${186-vh}" width="${w}" height="${vh}" rx="1.2" fill="${col}" opacity="${op}"/>`;
+  // Batch draw candle array: items = [h, o, c, l, v(opt), hiVol(opt)]
+  const series=(arr, x0, step, w=8.5, showVol=true)=>{
+    let out="";
+    arr.forEach((k,i)=>{
+      const x=x0+i*step;
+      out+=cdl(x,k[0],k[1],k[2],k[3],w);
+      if(showVol&&k[4]){
+        const bull=k[2]<=k[1];
+        const vc=k[5]?H:(bull?U:D);
+        out+=vol(x,k[4],vc,w,k[5]?.92:.5);
+      }
+    });
+    return out;
+  };
+  // Smooth macro swing wave overlay
+  const wave=(pts,col=A,w=1.8,dash="")=>{
+    const d=pts.map((p,i)=>(i?"L":"M")+p[0]+","+p[1]).join(" ");
+    return `<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"${dash?` stroke-dasharray="${dash}"`:""} opacity=".82"/>`;
+  };
   const txt=(x,y,s,col=M,sz=9.5,anc="start",fw="700")=>`<text x="${x}" y="${y}" fill="${col}" font-size="${sz}" font-weight="${fw}" text-anchor="${anc}" font-family="system-ui,sans-serif">${s}</text>`;
   const pill=(x,y,s,col=H,w=null)=>{
-    const rw=w||(s.length*5.4+10);
-    return `<rect x="${x}" y="${y-11}" width="${rw}" height="14" rx="4" fill="${col}" opacity=".92"/>`
-      +txt(x+rw/2,y-1,s,"#fff",8.8,"middle","800");
+    const rw=w||Math.round(s.length*5.3+12);
+    const rx=Math.max(6,Math.min(x,414-rw));
+    return `<rect x="${rx}" y="${y-11}" width="${rw}" height="15" rx="4.5" fill="${col}" opacity=".93"/>`
+      +txt(rx+rw/2,y-0.5,s,"#fff",8.8,"middle","800");
   };
-  const hline=(y,col=H,dash="4,3",x1=8,x2=312)=>`<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${col}" stroke-width="1.3" stroke-dasharray="${dash}"/>`;
-  const arr=(x1,y1,x2,y2,col=U)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="2" stroke-linecap="round"/>`
-    +`<circle cx="${x2}" cy="${y2}" r="2.6" fill="${col}"/>`;
+  const callout=(px,py,ax,ay,s,col=H)=>{
+    const rw=Math.round(s.length*5.3+12);
+    const rx=Math.max(6,Math.min(px,414-rw));
+    const lx=Math.max(rx+6,Math.min(rx+rw-6,ax));
+    const ly=ay<py-11?py-11:(ay>py+4?py+4:py-3);
+    return `<line x1="${lx}" y1="${ly}" x2="${ax}" y2="${ay}" stroke="${col}" stroke-width="1.2" stroke-dasharray="2,2" opacity=".82"/>`
+      +`<circle cx="${ax}" cy="${ay}" r="2.6" fill="${col}"/>`
+      +pill(rx,py,s,col,rw);
+  };
+  const hline=(y,col=H,dash="4,3",x1=10,x2=410)=>`<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${col}" stroke-width="1.35" stroke-dasharray="${dash}"/>`;
+  const arr=(x1,y1,x2,y2,col=U)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="2.2" stroke-linecap="round"/><circle cx="${x2}" cy="${y2}" r="3" fill="${col}"/>`;
 
   let body="";
 
   if(group==="vsa"){
     switch(idx){
-      case 0: // 1. 4 yếu tố đọc nến
-        body=
-          `<rect x="14" y="64" width="118" height="22" rx="4" fill="${A}" opacity=".13"/>`
-          +txt(20,78,en?"Context (Support)":"Bối cảnh (Hỗ trợ)",A,9)
-          +cdl(160,18,74,34,90,U,16)
-          +`<line x1="176" y1="34" x2="212" y2="34" stroke="${U}" stroke-width="1.2"/>`
-          +txt(216,37,en?"Close (near High)":"Close (đóng gần đỉnh)",U,9)
-          +`<line x1="138" y1="34" x2="138" y2="74" stroke="${H}" stroke-width="1.4"/>`
-          +`<line x1="134" y1="34" x2="142" y2="34" stroke="${H}" stroke-width="1.4"/>`
-          +`<line x1="134" y1="74" x2="142" y2="74" stroke="${H}" stroke-width="1.4"/>`
-          +txt(130,57,en?"Spread":"Biên độ",H,9,"end")
-          +vol(160,24,H,16,.88)+txt(176,118,en?"Volume (same session)":"Volume (cùng phiên)",H,9);
+      case 0: // 1. 4 yếu tố đọc nến (Toàn cảnh xu hướng giảm về hỗ trợ + nến đảo chiều chuẩn)
+        body=chartBg(true)
+          +`<rect x="12" y="102" width="396" height="32" rx="4" fill="${A}" opacity=".13"/>`
+          +txt(18,128,en?"Macro Context: Strong Support Zone":"Bối cảnh vĩ mô: Vùng Hỗ trợ mạnh",A,9)
+          +wave([[24,38],[72,70],[108,52],[168,94],[202,78],[242,130],[310,64],[384,34]],A,1.5,"3,2")
+          +series([
+            [32,36,48,54,10],[44,48,60,64,12],[56,60,68,72,11],[68,68,60,72,9],
+            [52,60,54,64,8],[50,54,68,72,13],[64,68,82,86,14],[76,82,94,98,13],
+            [86,94,84,96,9],[78,84,78,88,8],[76,80,96,100,15],[92,96,112,116,16],
+            [52,110,58,134,36,1], // Key candle #12
+            [48,58,46,64,20],[38,46,38,52,18],[28,38,32,44,17]
+          ],22,22,10,true)
+          +`<line x1="274" y1="58" x2="274" y2="110" stroke="${H}" stroke-width="1.5"/>`
+          +callout(164,24,286,58,en?"Close near High":"Đóng gần đỉnh",U)
+          +callout(298,94,274,84,en?"Wide Spread":"Biên độ rộng",H)
+          +callout(298,176,286,162,en?"High Volume (same session)":"Volume đột biến (cùng phiên)",H);
         break;
-      case 1: // 2. Vị thế Smart Money
-        body=
-          `<rect x="78" y="62" width="225" height="24" rx="3" fill="${H}" opacity=".16"/>`
-          +cdl(40,26,32,54,58,D)+cdl(65,44,50,74,78,D)
-          +cdl(95,60,72,66,92,U,12)+vol(95,28,H,12,.92)
-          +cdl(128,44,66,48,70,U)+cdl(158,36,48,40,54,U)
-          +cdl(192,48,50,68,72,D)+cdl(222,60,68,64,78,U)+vol(222,7,U,10,.7)
-          +cdl(256,34,62,38,66,U)+cdl(286,16,38,20,42,U)+vol(256,18,U,10,.6)+vol(286,20,U,10,.6)
-          +pill(52,18,en?"Ultra Vol = SM Zone":"Vol siêu cao = Vị thế SM",H)
-          +pill(175,98,en?"Low-Vol Test → Go":"Test vol cạn → Tăng",U);
+      case 1: // 2. Vị thế Smart Money (Macro Downtrend -> Ultra Vol SM Zone -> Rally -> Low-Vol Test -> Markup)
+        body=chartBg(true)
+          +`<rect x="116" y="96" width="292" height="32" rx="4" fill="${H}" opacity=".16"/>`
+          +wave([[24,32],[84,72],[112,56],[146,132],[212,54],[266,112],[376,24]],A,1.6,"3,2")
+          +series([
+            [28,32,44,48,10],[40,44,58,62,12],[54,58,72,76,13],[60,72,62,74,9],
+            [56,62,78,82,14],[74,78,100,104,16],[94,102,98,134,37,1], // SM Ultra Vol
+            [74,96,76,100,22],[58,76,60,80,19],[48,60,52,64,17],
+            [50,54,70,74,10],[66,70,88,92,9],[84,88,104,108,8],[96,104,102,114,6], // Low vol test
+            [76,100,78,104,20],[56,78,58,82,22],[36,58,38,62,24],[20,38,24,42,23]
+          ],22,21,9,true)
+          +callout(10,20,148,102,en?"Ultra Vol = SM Zone":"Vol siêu cao = Vị thế SM",H)
+          +callout(198,20,295,104,en?"Low-Vol Test (Dry Supply)":"Test Vol cạn (Hết cung)",U)
+          +pill(318,136,en?"Markup ↑":"Đẩy giá ↑",U);
         break;
-      case 2: // 3. 3 cách vào lệnh tại cung cầu
-        body=
-          `<rect x="12" y="74" width="296" height="24" rx="4" fill="${U}" opacity=".14"/>`
-          +hline(102,D,"3,3")+txt(16,114,en?"Optimal Stop-Loss":"Cắt lỗ tối ưu (SL)",D,8.8)
-          +`<polyline points="22,26 70,84 114,56 150,82 192,46 230,66 286,20" fill="none" stroke="${T_}" stroke-width="1.8"/>`
-          +`<circle cx="70" cy="84" r="4.5" fill="${D}"/>`+txt(70,68,en?"1. Limit":"1. Limit",D,8.8,"middle")
-          +`<circle cx="150" cy="82" r="4.5" fill="${H}"/>`+txt(150,66,en?"2. Candle":"2. Nến XN",H,8.8,"middle")
-          +hline(56,A,"2,2",114,250)
-          +`<circle cx="212" cy="56" r="4.5" fill="${U}"/>`+pill(200,40,en?"3. BOS (Safest)":"3. Phá cấu trúc",U);
+      case 2: // 3. 3 cách vào lệnh tại cung cầu (Macro context + Demand Zone + 3 entries + SL)
+        body=chartBg(false)
+          +`<rect x="12" y="114" width="396" height="34" rx="4" fill="${U}" opacity=".14"/>`
+          +txt(18,142,en?"Institutional Demand Zone (SDz)":"Vùng Cầu tổ chức (SDz)",U,9)
+          +hline(156,D,"4,3")+txt(18,172,en?"Optimal Stop-Loss (Below Zone)":"Cắt lỗ tối ưu (Dưới vùng cầu)",D,9)
+          +`<polyline points="18,34 52,72 78,54 114,132 154,84 188,128 228,74 264,104 318,48 352,66 398,22" fill="none" stroke="${T_}" stroke-width="2.2" stroke-linejoin="round"/>`
+          +hline(84,A,"3,3",148,305)
+          +`<circle cx="114" cy="132" r="5" fill="${D}"/>`
+          +`<circle cx="188" cy="128" r="5" fill="${H}"/>`
+          +`<circle cx="248" cy="84" r="5" fill="${U}"/>`
+          +callout(18,22,114,132,en?"1. Limit (High Risk)":"1. Limit (Rủi ro cao)",D)
+          +callout(138,22,188,128,en?"2. Reversal Bar":"2. Nến đảo chiều",H)
+          +callout(272,22,248,84,en?"3. LTF BOS (Safest)":"3. Phá cấu trúc (An toàn)",U);
         break;
-      case 3: // 4. Thanh khoản & Stop hunt
-        body=
-          hline(74,H,"4,3")+txt(14,70,en?"Equal Lows ($$$ Stops)":"Đáy bằng nhau ($$$ SL)",H,9)
-          +cdl(40,34,40,68,74,D)+cdl(68,48,68,52,72,U)+cdl(96,46,52,70,74,D)+cdl(124,52,70,56,74,U)
-          +cdl(158,64,66,70,98,U,12)+vol(158,28,H,12,.92)
-          +cdl(192,62,70,66,76,D)+vol(192,7,D,10,.65)
-          +cdl(222,58,66,62,72,U)+vol(222,6,U,10,.65)
-          +cdl(256,34,62,38,64,U)+cdl(286,18,38,22,42,U)+vol(256,18,U,10,.65)+vol(286,20,U,10,.65)
-          +pill(122,114,en?"Stop Hunt (High Vol)":"Quét SL (Vol cao)",D)
-          +pill(202,24,en?"Low-Vol Test → Rally":"Test vol thấp → Lên",U);
+      case 3: // 4. Thanh khoản & Stop Hunt (Full range Equal Lows + Sweep + Low-Vol Test + Rally)
+        body=chartBg(true)
+          +hline(102,H,"4,3")+txt(14,96,en?"Equal Lows ($$$ Stop-Loss Pool)":"Đáy bằng nhau (Vùng thanh khoản $$$)",H,9)
+          +wave([[22,48],[64,100],[106,60],[148,100],[186,66],[214,136],[268,94],[384,26]],A,1.5,"3,2")
+          +series([
+            [42,46,66,70,12],[62,66,86,90,13],[82,86,98,102,14],[76,98,80,100,11],
+            [58,80,62,84,12],[58,62,82,86,12],[78,82,98,102,13],[72,98,74,100,11],
+            [64,74,88,92,13],[88,92,96,138,38,1], // Stop Hunt
+            [86,96,90,102,11],[88,90,96,100,6],[86,96,92,98,5],[84,92,88,96,6], // Low vol test
+            [62,88,64,90,22],[44,64,46,68,24],[28,46,32,50,24],[18,32,22,36,22]
+          ],22,21,9,true)
+          +callout(128,22,211,134,en?"1. Stop Hunt (Ultra Vol)":"1. Quét SL (Vol siêu cao)",D)
+          +callout(256,22,274,94,en?"2. Low-Vol Test → Rally":"2. Test Vol cạn → Tăng",U);
         break;
-      case 4: // 5. Climax, Upthrust, Downthrust
-        body=
-          hline(46,D,"4,3",12,155)+hline(92,U,"4,3",165,308)
-          +cdl(36,56,76,58,80,U)+cdl(64,48,58,50,62,U)
-          +cdl(96,16,50,58,62,D,12)+vol(96,26,H,12,.9)
-          +cdl(128,58,60,84,88,D)
-          +pill(24,20,en?"Upthrust (High Vol)":"Upthrust (Vol cao)",D)
-          +cdl(190,62,64,86,90,D)+cdl(224,78,86,78,112,U,12)+vol(224,26,H,12,.9)
-          +cdl(260,52,76,54,80,U)+cdl(288,34,54,38,58,U)
-          +pill(180,20,en?"Downthrust (Grab $)":"Downthrust (Lấy $)",U);
+      case 4: // 5. Climax, Upthrust & Downthrust (Panoramic Split)
+        body=chartBg(true,210)
+          +hline(54,D,"4,3",12,202)+hline(110,U,"4,3",218,408)
+          +series([
+            [98,116,100,120,11],[82,100,84,104,13],[68,84,70,88,12],[58,70,62,74,11],
+            [22,60,68,72,35,1], // Upthrust
+            [64,68,90,94,20],[86,90,114,118,22],[108,114,130,134,19]
+          ],24,22,9.5,true)
+          +pill(14,20,en?"Upthrust · Sweep Highs":"Upthrust · Quét đỉnh",D)
+          +series([
+            [36,42,60,64,12],[56,60,78,82,13],[74,78,96,100,14],[90,96,106,110,12],
+            [94,106,96,138,36,1], // Downthrust
+            [72,96,74,98,21],[52,74,56,78,23],[32,56,36,60,21]
+          ],226,22,9.5,true)
+          +pill(222,20,en?"Downthrust · Sweep Lows":"Downthrust · Quét đáy",U);
         break;
-      case 5: // 6. No Supply & No Demand
-        body=
-          `<line x1="160" y1="10" x2="160" y2="124" stroke="${B}" stroke-width="1"/>`
-          +pill(18,22,en?"No Supply (Bottom)":"No Supply (Đáy)",U)
-          +cdl(40,42,46,74,80,D)+vol(40,20,D)+cdl(72,58,72,62,78,U)+vol(72,18,U)
-          +cdl(104,64,66,72,76,D,8)+vol(104,5,H,8,.95)
-          +arr(122,68,144,44,U)+txt(104,95,en?"Tiny vol":"Vol cạn",H,8.5,"middle")
-          +pill(178,22,en?"No Demand (Top)":"No Demand (Đỉnh)",D)
-          +cdl(196,46,76,48,80,U)+vol(196,20,U)+cdl(228,36,48,38,52,U)+vol(228,16,U)
-          +cdl(260,32,38,34,42,U,8)+vol(260,5,H,8,.95)
-          +arr(278,40,300,72,D)+txt(260,95,en?"Tiny vol":"Vol cạn",H,8.5,"middle");
+      case 5: // 6. No Supply & No Demand (Panoramic Split)
+        body=chartBg(true,210)
+          +series([
+            [38,44,68,72,16],[62,68,94,98,20],[88,94,114,118,24],[96,114,100,120,18],
+            [86,100,88,104,15],[88,90,98,102,5,1], // No Supply
+            [64,96,68,98,22],[40,68,44,70,24]
+          ],24,22,9.5,true)
+          +callout(14,20,134,94,en?"No Supply (Tiny Vol)":"No Supply (Vol cạn)",U)
+          +series([
+            [110,128,112,132,16],[90,112,92,114,19],[70,92,72,94,21],[54,72,56,76,18],
+            [46,56,48,60,15],[42,48,44,52,5,1], // No Demand
+            [48,50,76,80,22],[74,76,108,112,24]
+          ],226,22,9.5,true)
+          +callout(222,20,336,46,en?"No Demand (Tiny Vol)":"No Demand (Vol cạn)",D);
         break;
-      case 6: // 7. Phân kỳ volume
-        body=
-          cdl(40,66,86,68,90,U)+vol(40,14,U)+cdl(76,48,68,50,72,U)+vol(76,16,U)
-          +cdl(116,26,50,28,54,U,12)+vol(116,18,U,12,.75)
-          +cdl(156,22,28,25,32,U,12)+vol(156,34,H,12,.95)
-          +cdl(196,26,28,54,58,D)+vol(196,22,D)+cdl(234,50,54,78,82,D)+vol(234,20,D)
-          +pill(18,20,en?"Effort ↑  ≠  Result ↓":"Nỗ lực ↑  ≠  Kết quả ↓",H)
-          +txt(156,16,en?"Small body":"Thân nhỏ",D,8.5,"middle")
-          +txt(256,108,en?"Ultra Vol":"Vol vọt",H,9,"middle")
-          +`<line x1="168" y1="104" x2="230" y2="104" stroke="${H}" stroke-width="1.2" stroke-dasharray="2,2"/>`;
+      case 6: // 7. Phân kỳ Volume (Effort vs Result)
+        body=chartBg(true)
+          +wave([[24,126],[96,86],[132,96],[232,34],[378,128]],A,1.5,"3,2")
+          +series([
+            [114,128,116,132,10],[102,116,104,120,12],[88,104,90,108,13],[86,90,98,102,9],
+            [82,98,84,100,12],[68,84,70,88,14],[54,70,56,74,15],[40,56,42,60,18],
+            [32,42,38,46,38,1], // Effort huge, result tiny
+            [36,38,54,58,24],[50,54,72,76,22],[68,72,88,92,20],[84,88,106,110,21],
+            [102,106,120,124,19],[114,120,132,136,18]
+          ],24,24,10,true)
+          +callout(14,22,216,36,en?"Huge Vol + Tiny Body (Divergence)":"Vol vọt + Thân nhỏ (Phân kỳ)",H)
+          +pill(288,22,en?"Supply Absorbed → Drop":"Cung chặn đầu → Giảm",D);
         break;
-      case 7: // 8. Sign of Strength (3 bước gom hàng)
-        body=
-          cdl(36,24,28,62,68,D)+cdl(72,56,64,74,98,U,12)+vol(72,30,H,12,.95)
-          +cdl(108,58,74,60,78,U)+vol(108,14,U)
-          +cdl(140,64,66,72,76,D,8)+vol(140,6,D,8,.65)
-          +cdl(166,66,72,68,78,U,8)+vol(166,5,U,8,.65)
-          +cdl(192,64,68,66,74,U,8)+vol(192,6,U,8,.65)
-          +hline(58,A,"3,3",104,296)
-          +cdl(232,36,64,38,68,U,12)+vol(232,22,U,12,.85)
-          +cdl(272,20,38,24,42,U,12)+vol(272,22,U,12,.85)
-          +pill(18,18,en?"(1) Climax":"(1) Climax",H)+pill(122,18,en?"(2) Test 2-8 bars":"(2) Test 2–8 nến",A)+pill(224,18,en?"(3) BOS":"(3) Phá CT",U);
+      case 7: // 8. Sign of Strength — 3 bước gom hàng
+        body=chartBg(true)
+          +hline(82,A,"3,3",150,404)
+          +wave([[22,28],[110,134],[164,82],[232,112],[384,22]],A,1.5,"3,2")
+          +series([
+            [24,28,48,52,14],[44,48,70,74,16],[66,70,96,100,18],[90,96,116,120,22],
+            [102,116,108,136,38,1], // (1) Climax
+            [88,108,90,112,18],[80,90,82,94,14],
+            [84,86,96,100,7],[92,96,104,108,6],[98,104,108,112,5],[100,108,102,112,5],[94,102,96,106,6], // (2) Test
+            [66,94,68,98,25,1],[48,68,50,72,24],[34,50,36,54,23],[20,36,24,40,21] // (3) BOS
+          ],24,23,9.5,true)
+          +callout(12,20,116,132,en?"(1) Climax Ultra Vol":"(1) Đáy Climax",H)
+          +callout(156,20,231,106,en?"(2) Test 2–8 Low Vol":"(2) Test 2–8 nến cạn",A)
+          +callout(304,20,300,70,en?"(3) BOS Confirm":"(3) Phá CT",U);
         break;
       case 8: // 9. JAC (Nhảy qua bờ sông)
-        body=
-          `<path d="M 14 54 Q 60 48, 100 54 T 190 52 T 306 54" fill="none" stroke="${A}" stroke-width="2" stroke-dasharray="5,3"/>`
-          +txt(16,46,en?"Creek (Resistance)":"Creek (Bờ sông)",A,9)
-          +cdl(38,58,64,84,88,D)+cdl(66,60,82,64,86,U)+cdl(94,60,64,82,86,D)+cdl(122,58,80,62,84,U)
-          +cdl(160,24,62,28,66,U,13)+vol(160,30,H,13,.92)
-          +cdl(196,30,32,48,54,D)+vol(196,8,D,10,.6)
-          +cdl(226,44,48,52,56,D,9)+vol(226,6,D,9,.6)
-          +cdl(262,20,50,24,54,U,12)+vol(262,22,U,12,.8)
-          +pill(128,18,en?"JAC High Vol":"Nhảy bờ Vol cao",H)+pill(218,84,en?"Low-Vol Retest":"Retest Vol thấp",U);
+        body=chartBg(true)
+          +`<path d="M 14 78 Q 85 70, 155 78 T 295 75 T 408 78" fill="none" stroke="${A}" stroke-width="2" stroke-dasharray="5,3"/>`
+          +txt(16,70,en?"Creek (Resistance)":"Creek (Bờ sông)",A,9)
+          +series([
+            [84,90,114,118,14],[90,114,94,118,12],[86,94,112,116,11],[84,112,88,116,10],
+            [84,88,108,112,9],[82,108,86,110,8],[82,86,102,106,8],[80,102,84,106,7],
+            [40,84,44,88,36,1], // JAC Jump
+            [44,46,60,64,9],[56,60,72,76,7],[68,72,76,80,6],[66,76,68,80,7], // Retest
+            [44,68,48,70,22],[28,48,32,52,24],[16,32,20,36,22]
+          ],24,23.5,9.5,true)
+          +callout(126,20,212,44,en?"JAC: Wide Spread + High Vol":"JAC: Nến dài + Vol cao",H)
+          +callout(268,122,282,78,en?"Low-Vol Retest on Creek":"Retest Vol cạn trên bờ sông",U);
         break;
-      case 9: // 10. Cấu trúc bên trong cây nến
-        body=
-          txt(66,18,en?"Higher TF (1 Bar)":"Khung lớn (1 nến)",A,9.5,"middle")
-          +cdl(66,30,42,34,104,U,22)
-          +`<line x1="106" y1="68" x2="146" y2="68" stroke="${H}" stroke-width="2.2"/>`
-          +`<polygon points="146,63 156,68 146,73" fill="${H}"/>`
-          +txt(235,18,en?"Lower TF Structure":"Cấu trúc khung nhỏ",U,9.5,"middle")
-          +`<polyline points="170,44 192,78 206,66 226,104 246,72 262,84 294,34" fill="none" stroke="${U}" stroke-width="2.2" stroke-linejoin="round"/>`
-          +hline(66,H,"3,3",200,300)+pill(228,54,en?"LTF BOS":"Phá cấu trúc",U)
-          +txt(226,118,en?"Stop below extreme":"Cắt lỗ dưới đáy xa nhất",D,8.8,"middle");
+      case 9: // 10. Cấu trúc bên trong cây nến (HTF 1 Bar -> LTF Full Wave)
+        body=chartBg(false,150)
+          +pill(18,22,en?"Higher TF (1 Bar)":"Khung lớn (1 nến)",A)
+          +cdl(74,40,62,48,148,26)
+          +txt(74,168,en?"Long lower wick":"Râu dưới dài",U,9,"middle")
+          +`<line x1="126" y1="96" x2="164" y2="96" stroke="${H}" stroke-width="2.4"/>`
+          +`<polygon points="164,90 176,96 164,102" fill="${H}"/>`
+          +pill(194,22,en?"Lower TF Internal Structure":"Cấu trúc sóng khung nhỏ",U)
+          +wave([[182,58],[214,104],[234,86],[262,148],[294,96],[316,114],[352,66],[372,82],[402,38]],U,2.4)
+          +hline(96,H,"3,3",228,396)
+          +hline(156,D,"3,3",180,404)
+          +callout(284,44,332,96,en?"LTF BOS Entry":"Phá CT vào lệnh",U)
+          +txt(292,172,en?"Stop-Loss below extreme low":"Cắt lỗ dưới đáy xa nhất",D,9,"middle");
         break;
     }
   }else if(group==="ms"){
     switch(idx){
       case 0: // 1. Auction Theory: Balance -> Imbalance -> Acceptance/Rejection
-        body=
-          `<rect x="14" y="42" width="112" height="50" rx="6" fill="${A}" opacity=".14" stroke="${A}" stroke-width="1.2"/>`
-          +txt(70,36,en?"BALANCE (Value)":"CÂN BẰNG (Giá trị)",A,9,"middle")
-          +`<polyline points="20,76 38,50 56,82 76,50 96,84 118,52" fill="none" stroke="${T_}" stroke-width="1.7"/>`
-          +`<polyline points="118,52 148,26 168,38 202,16" fill="none" stroke="${U}" stroke-width="2.2"/>`
-          +pill(174,30,en?"Acceptance ↑":"Chấp nhận ↑",U)
-          +`<polyline points="118,52 148,28 174,64 218,86" fill="none" stroke="${D}" stroke-width="2" stroke-dasharray="4,2"/>`
-          +pill(200,104,en?"Rejection (Back in)":"Từ chối (Quay lại)",D);
+        body=chartBg(false)
+          +`<rect x="14" y="64" width="152" height="72" rx="7" fill="${A}" opacity=".13" stroke="${A}" stroke-width="1.3"/>`
+          +hline(100,H,"3,3",14,166)+txt(20,95,"VPOC",H,8.5)
+          +pill(24,24,en?"BALANCE (Fair Value)":"CÂN BẰNG (Vùng giá trị)",A)
+          +wave([[20,116],[44,74],[68,126],[94,72],[120,128],[146,74],[164,96]],T_,2)
+          +wave([[164,96],[208,42],[242,58],[296,26],[344,38],[396,16]],U,2.4)
+          +pill(224,24,en?"Imbalance → Acceptance ↑":"Mất cân bằng → Chấp nhận ↑",U)
+          +wave([[164,96],[204,46],[238,88],[274,132],[328,160],[392,174]],D,2.1,"5,3")
+          +pill(232,176,en?"Rejection → Back to Value ↓":"Từ chối → Quay về biên dưới ↓",D);
         break;
       case 1: // 2. Market Order vs Limit Order & Reaction
-        body=
-          `<rect x="12" y="54" width="296" height="20" rx="3" fill="${H}" opacity=".18"/>`
-          +txt(160,67,en?"LIMIT ORDERS (Location / Wall)":"LỆNH LIMIT (Cản / Location)",H,8.8,"middle")
-          +`<polyline points="24,114 68,66 84,74 108,58 142,18" fill="none" stroke="${U}" stroke-width="2.2"/>`
-          +pill(18,22,en?"Strong → Absorbs":"Mạnh → Hấp thụ phá",U)
-          +`<polyline points="180,114 222,64 242,78 262,62 296,114" fill="none" stroke="${D}" stroke-width="2.2"/>`
-          +pill(184,22,en?"Weak → Reverses":"Yếu → Đảo chiều",D);
+        body=chartBg(false,210)
+          +`<rect x="12" y="74" width="396" height="24" rx="4" fill="${H}" opacity=".18"/>`
+          +txt(210,89,en?"LIMIT ORDERS WALL (Resistance / Location)":"TƯỜNG LỆNH LIMIT (Kháng cự / Location)",H,9,"middle")
+          +wave([[20,168],[66,96],[86,108],[108,92],[126,100],[150,74],[192,22]],U,2.4)
+          +pill(14,24,en?"Strong Trend → Absorbs ↑":"Xu hướng mạnh → Hấp thụ phá ↑",U)
+          +txt(106,124,en?"Higher lows hugging wall":"Đáy nâng sát tường cản",U,8.5,"middle")
+          +wave([[224,168],[266,94],[294,118],[320,90],[354,138],[398,176]],D,2.4)
+          +pill(222,24,en?"Weak Trend → Reverses ↓":"Xu hướng yếu → Đảo chiều ↓",D)
+          +txt(312,154,en?"Fails to absorb → Drops":"Không hấp thụ nổi → Rơi",D,8.5,"middle");
         break;
       case 2: // 3. Đồng thuận 3 pha
-        body=
-          `<rect x="12" y="84" width="296" height="18" rx="3" fill="${H}" opacity=".16"/>`
-          +txt(16,96,"Location",H,8.5)
-          +`<polyline points="20,118 70,34 102,72 126,56 154,90 176,74 194,94 216,74 234,90 264,46 280,60 304,16" fill="none" stroke="${T_}" stroke-width="1.9"/>`
-          +`<rect x="74" y="42" width="76" height="54" fill="none" stroke="${D}" stroke-width="1.2" stroke-dasharray="3,2"/>`
-          +txt(112,37,en?"1. Avoid":"1. Tránh",D,8.8,"middle")
-          +`<rect x="156" y="68" width="74" height="32" fill="none" stroke="${H}" stroke-width="1.2" stroke-dasharray="3,2"/>`
-          +txt(193,64,en?"2. Risky":"2. Rủi ro",H,8.8,"middle")
-          +`<rect x="234" y="14" width="74" height="82" fill="${U}" opacity=".12" stroke="${U}" stroke-width="1.5"/>`
-          +pill(224,118,en?"3. BEST ENTRY":"3. TỐT NHẤT",U);
+        body=chartBg(false)
+          +`<rect x="12" y="128" width="396" height="24" rx="4" fill="${H}" opacity=".16"/>`
+          +txt(18,144,en?"HTF Key Location (Support)":"Vùng Location khung lớn",H,9)
+          +wave([[18,174],[86,42],[122,94],[152,72],[190,132],[216,108],[242,138],[272,110],[296,132],[338,68],[360,86],[404,22]],T_,2.2)
+          +`<rect x="92" y="48" width="96" height="90" fill="none" stroke="${D}" stroke-width="1.3" stroke-dasharray="3,2"/>`
+          +pill(92,24,en?"Phase 1: Avoid":"Pha 1: Tránh",D)
+          +`<rect x="194" y="96" width="100" height="48" fill="none" stroke="${H}" stroke-width="1.3" stroke-dasharray="3,2"/>`
+          +pill(194,24,en?"Phase 2: Risky":"Pha 2: Rủi ro",H)
+          +`<rect x="300" y="18" width="108" height="122" fill="${U}" opacity=".12" stroke="${U}" stroke-width="1.6"/>`
+          +pill(296,176,en?"Phase 3: BEST ENTRY ↑":"Pha 3: TỐT NHẤT ↑",U);
         break;
       case 3: // 4. Biên độ, Momentum & SOT
-        body=
-          `<polyline points="18,116 74,56 102,86 164,34 190,62 232,24 252,46 276,20 302,68" fill="none" stroke="${T_}" stroke-width="2"/>`
-          +hline(56,M,"2,2",74,175)+hline(34,M,"2,2",164,240)+hline(24,M,"2,2",232,285)
-          +`<line x1="164" y1="34" x2="164" y2="56" stroke="${U}" stroke-width="2.4"/>`
-          +`<line x1="232" y1="24" x2="232" y2="34" stroke="${H}" stroke-width="2.4"/>`
-          +`<line x1="276" y1="20" x2="276" y2="24" stroke="${D}" stroke-width="2.4"/>`
-          +pill(122,18,en?"SOT: Thrust Shrinking":"SOT: Lực đẩy ngắn dần",D)
-          +arr(282,28,302,66,D);
+        body=chartBg(true)
+          +wave([[20,136],[92,72],[128,104],[202,48],[236,78],[286,36],[312,60],[342,30],[398,126]],T_,2.2)
+          +hline(72,M,"2,2",92,212)+hline(48,M,"2,2",202,296)+hline(36,M,"2,2",286,352)
+          +`<line x1="202" y1="48" x2="202" y2="72" stroke="${U}" stroke-width="3"/>`
+          +`<line x1="286" y1="36" x2="286" y2="48" stroke="${H}" stroke-width="3"/>`
+          +`<line x1="342" y1="30" x2="342" y2="36" stroke="${D}" stroke-width="3"/>`
+          +vol(92,30,U,14,.75)+vol(202,24,U,14,.65)+vol(286,15,H,14,.75)+vol(342,9,D,14,.8)+vol(378,34,D,14,.92)
+          +pill(14,22,en?"SOT: Thrusts Shrinking + Vol Fading":"SOT: Lực đẩy ngắn dần + Vol yếu",D)
+          +txt(214,64,"T1",U,9)+txt(296,46,"T2",H,9)+txt(350,36,"T3",D,9);
         break;
-      case 4: // 5. Sóng dẫn hướng SM, SDz & CHoCH
-        body=
-          `<rect x="154" y="16" width="150" height="22" rx="4" fill="${D}" opacity=".16"/>`
-          +txt(298,30,en?"SDz (SM Supply)":"Vị thế SDz (Cung SM)",D,8.8,"end")
-          +`<line x1="20" y1="112" x2="165" y2="34" stroke="${U}" stroke-width="1.4" stroke-dasharray="4,3"/>`
-          +`<polyline points="20,112 72,62 96,78 140,36 166,48 188,24" fill="none" stroke="${U}" stroke-width="1.9"/>`
-          +`<polyline points="188,24 226,86 254,54 294,114" fill="none" stroke="${D}" stroke-width="2.5"/>`
-          +vol(212,28,H,12,.9)+vol(226,24,D,12,.8)
-          +pill(176,104,en?"SM Wave + CHoCH":"Sóng SM + CHoCH",D);
+      case 4: // 5. Sóng dẫn hướng SM, Vị thế SDz & CHoCH
+        body=chartBg(true)
+          +`<rect x="194" y="20" width="214" height="26" rx="4" fill="${D}" opacity=".18"/>`
+          +txt(402,36,en?"HTF SDz (Smart Money Supply)":"Vị thế SDz (Vùng Cung SM)",D,9,"end")
+          +`<line x1="20" y1="136" x2="220" y2="44" stroke="${U}" stroke-width="1.3" stroke-dasharray="4,3" opacity=".6"/>`
+          +wave([[20,136],[82,82],[112,102],[168,54],[196,74],[234,32]],U,2.1)
+          +hline(74,H,"3,3",196,350)
+          +wave([[234,32],[284,110],[320,66],[386,138]],D,2.7)
+          +vol(82,16,U,12,.55)+vol(168,14,U,12,.55)+vol(264,36,H,14,.95)+vol(284,30,D,14,.85)+vol(320,10,U,12,.55)+vol(366,28,D,14,.85)
+          +callout(14,24,268,94,en?"SM Leading Wave + CHoCH":"Sóng dẫn hướng SM + CHoCH",D)
+          +callout(272,138,320,66,en?"Weak Retest → Sell":"Hồi yếu → Sell",H);
         break;
       case 5: // 6. VCP (Vắt khăn ướt) & Quy ước số 10
-        body=
-          hline(36,H,"4,3",74,306)+txt(224,30,en?"Pivot Line":"Điểm Pivot",H,9)
-          +`<polyline points="16,112 68,36 106,96 144,36 174,74 202,36 226,52 246,36 286,14" fill="none" stroke="${U}" stroke-width="2.1"/>`
-          +txt(106,110,"27%",M,9,"middle")+txt(174,88,"17%",M,9,"middle")+txt(226,68,"8%",U,9,"middle")
-          +vol(106,24,D,10,.55)+vol(174,14,D,10,.55)+vol(226,6,H,10,.85)+vol(264,30,U,12,.9)
-          +pill(16,22,en?"VCP: Tightening + Dry Vol":"VCP: Thu hẹp + Cạn Vol",A);
+        body=chartBg(true)
+          +hline(46,H,"4,3",74,404)+txt(330,40,en?"Pivot Level":"Điểm Pivot",H,9)
+          +wave([[18,136],[82,46],[130,122],[182,46],[222,94],[260,46],[292,68],[320,46],[388,18]],U,2.3)
+          +txt(130,136,"27%",M,9,"middle")+txt(222,110,"17%",M,9,"middle")+txt(292,84,"8%",U,9,"middle")
+          +vol(82,24,U,12,.6)+vol(130,28,D,12,.6)+vol(222,16,D,12,.6)+vol(292,7,H,12,.9)+vol(354,36,U,14,.95)
+          +pill(14,22,en?"VCP: Contracting Swings + Drying Vol":"VCP: Biên độ thu hẹp + Vol cạn kiệt",A)
+          +callout(290,134,354,32,en?"Breakout ↑":"Bứt phá ↑",U);
         break;
       case 6: // 7. Volume Profile 4 hình dạng (D · P · b · B)
-        body=
-          `<g transform="translate(12,18)">`+txt(32,10,"D-Shape",A,9.5,"middle")
-          +`<path d="M 10 20 Q 56 54, 10 88 Z" fill="${A}" opacity=".35" stroke="${A}" stroke-width="1.3"/>`
-          +`<line x1="8" y1="54" x2="58" y2="54" stroke="${H}" stroke-width="1.5"/>`
-          +txt(32,102,en?"Balance":"Cân bằng",M,8.5,"middle")+`</g>`
-          +`<g transform="translate(88,18)">`+txt(32,10,"P-Shape",U,9.5,"middle")
-          +`<path d="M 10 18 Q 56 36, 10 56 L 18 88 L 10 88 Z" fill="${U}" opacity=".35" stroke="${U}" stroke-width="1.3"/>`
-          +`<line x1="8" y1="36" x2="58" y2="36" stroke="${H}" stroke-width="1.5"/>`
-          +txt(32,102,en?"Top Vol":"Vol trên",M,8.5,"middle")+`</g>`
-          +`<g transform="translate(164,18)">`+txt(32,10,"b-Shape",D,9.5,"middle")
-          +`<path d="M 10 18 L 18 18 L 10 50 Q 56 70, 10 88 Z" fill="${D}" opacity=".35" stroke="${D}" stroke-width="1.3"/>`
-          +`<line x1="8" y1="70" x2="58" y2="70" stroke="${H}" stroke-width="1.5"/>`
-          +txt(32,102,en?"Bot Vol":"Vol dưới",M,8.5,"middle")+`</g>`
-          +`<g transform="translate(240,18)">`+txt(32,10,"B-Shape",H,9.5,"middle")
-          +`<path d="M 10 18 Q 54 34, 14 52 Q 54 70, 10 88 Z" fill="${H}" opacity=".35" stroke="${H}" stroke-width="1.3"/>`
-          +`<line x1="8" y1="34" x2="54" y2="34" stroke="${H}" stroke-width="1.2" stroke-dasharray="2,2"/>`
-          +`<line x1="8" y1="70" x2="54" y2="70" stroke="${H}" stroke-width="1.2" stroke-dasharray="2,2"/>`
-          +txt(32,102,en?"2 Zones":"2 Vùng",M,8.5,"middle")+`</g>`;
+        body=chartBg(false)
+          +`<g transform="translate(14,20)">`
+          +pill(4,12,"D-Shape",A,84)
+          +`<path d="M 14 26 Q 82 76, 14 128 Z" fill="${A}" opacity=".36" stroke="${A}" stroke-width="1.5"/>`
+          +`<line x1="10" y1="76" x2="84" y2="76" stroke="${H}" stroke-width="1.8"/>`
+          +txt(48,148,en?"Balanced":"Cân bằng",T_,9.5,"middle")+txt(48,162,en?"Sideways":"Đi ngang",M,8.5,"middle")+`</g>`
+          +`<g transform="translate(114,20)">`
+          +pill(4,12,"P-Shape",U,84)
+          +`<path d="M 14 24 Q 82 48, 14 76 L 26 128 L 14 128 Z" fill="${U}" opacity=".36" stroke="${U}" stroke-width="1.5"/>`
+          +`<line x1="10" y1="50" x2="84" y2="50" stroke="${H}" stroke-width="1.8"/>`
+          +txt(48,148,en?"Top Vol":"Vol trên",T_,9.5,"middle")+txt(48,162,en?"Bullish":"Nâng nền ↑",U,8.5,"middle")+`</g>`
+          +`<g transform="translate(214,20)">`
+          +pill(4,12,"b-Shape",D,84)
+          +`<path d="M 14 24 L 26 24 L 14 76 Q 82 102, 14 128 Z" fill="${D}" opacity=".36" stroke="${D}" stroke-width="1.5"/>`
+          +`<line x1="10" y1="102" x2="84" y2="102" stroke="${H}" stroke-width="1.8"/>`
+          +txt(48,148,en?"Bot Vol":"Vol dưới",T_,9.5,"middle")+txt(48,162,en?"Bearish":"Ép xuống ↓",D,8.5,"middle")+`</g>`
+          +`<g transform="translate(314,20)">`
+          +pill(4,12,"B-Shape",H,84)
+          +`<path d="M 14 24 Q 80 48, 22 76 Q 80 104, 14 128 Z" fill="${H}" opacity=".36" stroke="${H}" stroke-width="1.5"/>`
+          +`<line x1="10" y1="48" x2="78" y2="48" stroke="${H}" stroke-width="1.4" stroke-dasharray="3,2"/>`
+          +`<line x1="10" y1="104" x2="78" y2="104" stroke="${H}" stroke-width="1.4" stroke-dasharray="3,2"/>`
+          +txt(48,148,en?"2 Zones":"2 Vùng",T_,9.5,"middle")+txt(48,162,en?"LVN Mid":"LVN ở giữa",H,8.5,"middle")+`</g>`;
         break;
       case 7: // 8. VWAP & Order Book
-        body=
-          `<path d="M 14 108 Q 110 88, 190 74 T 304 42" fill="none" stroke="#a855f7" stroke-width="2.6"/>`
-          +txt(264,34,"VWAP","#a855f7",9.5,"start","800")
-          +`<polyline points="18,104 68,52 104,84 156,36 196,71 248,22 294,16" fill="none" stroke="${U}" stroke-width="2"/>`
-          +`<circle cx="104" cy="84" r="4" fill="${U}"/><circle cx="196" cy="71" r="4" fill="${U}"/>`
-          +pill(92,108,en?"Buy at Fair Value (VWAP)":"Mua giá hợp lý tại VWAP","#a855f7")
-          +`<rect x="262" y="72" width="46" height="12" rx="2" fill="${D}" opacity=".35" stroke="${D}" stroke-width="1"/>`
-          +txt(285,81,"WALL",D,8,"middle","800");
+        body=chartBg(false)
+          +`<path d="M 14 156 Q 130 128, 238 104 T 360 56" fill="none" stroke="#a855f7" stroke-width="2.8"/>`
+          +txt(312,48,"VWAP","#a855f7",10,"start","800")
+          +wave([[18,150],[78,86],[122,126],[186,62],[236,104],[298,42],[350,24]],U,2.2)
+          +`<circle cx="122" cy="126" r="4.5" fill="${U}"/><circle cx="236" cy="104" r="4.5" fill="${U}"/>`
+          +callout(14,24,122,126,en?"1st Fair-Value Bounce":"Chạm VWAP bật 1","#a855f7")
+          +callout(168,166,236,104,en?"2nd Pullback on VWAP":"Hồi về VWAP mua đẹp",U)
+          +`<rect x="366" y="34" width="44" height="14" rx="3" fill="${D}" opacity=".35" stroke="${D}" stroke-width="1.1"/>`
+          +txt(388,44,"ASK",D,8.5,"middle","800")
+          +`<rect x="366" y="128" width="44" height="14" rx="3" fill="${U}" opacity=".35" stroke="${U}" stroke-width="1.1"/>`
+          +txt(388,138,"BID",U,8.5,"middle","800");
         break;
       case 8: // 9. 4 bước Khai thác Thanh khoản & SDc
-        body=
-          hline(76,H,"4,3")+txt(14,72,"$$$",H,10,"start","900")
-          +`<polyline points="22,36 52,76 78,48 106,104 134,54 152,66 174,40 192,52 218,28 236,38 286,12" fill="none" stroke="${U}" stroke-width="2.1"/>`
-          +txt(56,92,"1",M,9,"middle")+txt(106,118,en?"2. Sweep":"2. Quét $",D,9,"middle")
-          +txt(152,82,"3",A,9,"middle")+pill(194,68,en?"4. SDc Control ↑":"4. Kiểm soát SDc ↑",U);
+        body=chartBg(true)
+          +hline(102,H,"4,3")+txt(14,96,en?"Liquidity Pool ($$$)":"Vùng thanh khoản ($$$)",H,9)
+          +wave([[20,56],[62,100],[96,68],[136,138],[178,76],[202,90],[236,58],[258,72],[298,40],[320,52],[386,18]],U,2.3)
+          +vol(62,14,D,11,.55)+vol(136,36,H,13,.95)+vol(178,24,U,12,.75)+vol(202,7,D,10,.55)+vol(236,22,U,12,.75)+vol(258,6,D,10,.55)+vol(298,24,U,12,.75)+vol(356,26,U,12,.8)
+          +callout(12,22,62,100,en?"1. Bait at SDz":"1. Dụ tại SDz",M)
+          +callout(110,22,136,136,en?"2. Sweep $":"2. Quét $",D)
+          +callout(228,136,258,72,en?"3-4. SDc Control ↑":"3–4. Kiểm soát SDc ↑",U);
         break;
-      case 9: // 10. AMD & Kill Zones
-        body=
-          `<rect x="12" y="16" width="90" height="104" rx="5" fill="${M}" opacity=".12"/>`
-          +`<rect x="106" y="16" width="94" height="104" rx="5" fill="${H}" opacity=".13"/>`
-          +`<rect x="204" y="16" width="104" height="104" rx="5" fill="${U}" opacity=".13"/>`
-          +txt(57,28,en?"Asia (A)":"Á · Tích lũy",M,9,"middle")
-          +txt(153,28,en?"London KZ (M)":"Âu KZ · Quét $",H,9,"middle")
-          +txt(256,28,en?"NY KZ (D)":"Mỹ KZ · Đẩy giá",U,9,"middle")
-          +`<polyline points="20,66 36,52 52,72 68,52 84,72 98,58 124,98 142,84 158,108 192,56 226,42 246,56 296,24" fill="none" stroke="${T_}" stroke-width="2"/>`
-          +txt(57,114,"06–13h",M,8.5,"middle")+txt(153,114,"13–16h",H,8.5,"middle")+txt(256,114,"19–23h",U,8.5,"middle");
+      case 9: // 10. AMD & Kill Zones (Full 3-Session Panorama)
+        body=chartBg(false)
+          +`<rect x="12" y="18" width="124" height="158" rx="6" fill="${M}" opacity=".11"/>`
+          +`<rect x="142" y="18" width="130" height="158" rx="6" fill="${H}" opacity=".13"/>`
+          +`<rect x="278" y="18" width="130" height="158" rx="6" fill="${U}" opacity=".12"/>`
+          +pill(22,34,en?"Asia · Accum (A)":"Á · Tích lũy (A)",M,104)
+          +pill(148,34,en?"London KZ (M)":"Âu KZ · Quét $ (M)",H,118)
+          +pill(284,34,en?"NY KZ · Trend (D)":"Mỹ KZ · Đẩy giá (D)",U,118)
+          +hline(106,H,"3,3",18,266)
+          +wave([[20,86],[44,72],[68,104],[92,74],[116,104],[136,84],[170,142],[196,122],[216,152],[258,82],[298,64],[324,80],[366,48],[398,32]],T_,2.3)
+          +txt(74,168,"06:00–13:00 VN",M,8.5,"middle")
+          +txt(207,168,"13:00–16:00 VN",H,8.5,"middle")
+          +txt(343,168,"19:00–23:00 VN",U,8.5,"middle");
         break;
-      case 10: // 11. Thực chiến: Quét kép Internal + External & Bóp SL / BE
-        body=
-          hline(66,A,"3,3",14,195)+txt(16,62,en?"Internal $":"Internal $",A,8.5)
-          +hline(84,H,"4,3",14,220)+txt(16,80,en?"External $":"External $",H,8.5)
-          +`<polyline points="26,28 60,84 86,52 104,66 122,48 146,104 176,56 196,64 226,38 248,48 294,16" fill="none" stroke="${U}" stroke-width="2.1"/>`
-          +`<rect x="170" y="54" width="38" height="16" rx="3" fill="${A}" opacity=".2"/>`
-          +hline(62,D,"2,2",170,260)+txt(264,65,en?"50% SL / BE":"SL 50% / BE",D,8.5)
-          +pill(104,120,en?"Dual Sweep → Big Run":"Quét kép → Đi xa",U);
+      case 10: // 11. Quét kép Internal + External & Bóp SL / BE
+        body=chartBg(false)
+          +hline(88,A,"3,3",14,250)+txt(16,82,en?"Internal Liquidity ($)":"Thanh khoản trong ($)",A,8.8)
+          +hline(112,H,"4,3",14,270)+txt(16,106,en?"External Liquidity ($)":"Thanh khoản ngoài ($)",H,8.8)
+          +wave([[24,38],[76,112],[112,68],[138,88],[164,62],[198,148],[242,78],[268,94],[312,50],[338,66],[398,20]],U,2.4)
+          +`<rect x="234" y="76" width="52" height="22" rx="4" fill="${A}" opacity=".2"/>`
+          +hline(87,D,"2,2",234,380)+txt(398,91,en?"50% SL / BE":"SL 50% / BE",D,8.8,"end")
+          +callout(110,174,198,148,en?"Dual Sweep → Big Run ↑":"Quét kép → Chạy xa ↑",U);
         break;
     }
   }else{
     switch(idx){
       case 0: // 1. Hợp lưu 3 lớp (Confluence)
-        body=
-          `<rect x="16" y="16" width="184" height="28" rx="7" fill="${A}" opacity=".18" stroke="${A}" stroke-width="1.2"/>`
-          +txt(108,34,en?"(a) Higher-TF Trend":"(a) Xu hướng khung lớn",A,9.5,"middle")
-          +`<rect x="16" y="52" width="184" height="28" rx="7" fill="${H}" opacity=".18" stroke="${H}" stroke-width="1.2"/>`
-          +txt(108,70,en?"(b) Key Location (S/R, FVG, MA)":"(b) Vùng giá (Cản, FVG, MA)",H,9.5,"middle")
-          +`<rect x="16" y="88" width="184" height="28" rx="7" fill="${U}" opacity=".18" stroke="${U}" stroke-width="1.2"/>`
-          +txt(108,106,en?"(c) Trigger (Candle / Vol / BOS)":"(c) Xác nhận (Nến / Vol / BOS)",U,9.5,"middle")
-          +arr(208,66,238,66,U)
-          +`<rect x="242" y="42" width="66" height="48" rx="10" fill="${U}" opacity=".9"/>`
-          +txt(275,64,"3/3","#fff",14,"middle","900")+txt(275,79,en?"ENTRY":"VÀO LỆNH","#fff",9,"middle","800");
+        body=chartBg(false)
+          +`<rect x="18" y="22" width="248" height="40" rx="9" fill="${A}" opacity=".18" stroke="${A}" stroke-width="1.4"/>`
+          +txt(142,46,en?"1. Higher-TF Primary Trend":"1. Xu hướng chính khung lớn",A,10.5,"middle","800")
+          +`<rect x="18" y="76" width="248" height="40" rx="9" fill="${H}" opacity=".18" stroke="${H}" stroke-width="1.4"/>`
+          +txt(142,100,en?"2. Key Location (S/R, FVG, VPOC)":"2. Vùng giá mạnh (Cản, FVG, VPOC)",H,10.5,"middle","800")
+          +`<rect x="18" y="130" width="248" height="40" rx="9" fill="${U}" opacity=".18" stroke="${U}" stroke-width="1.4"/>`
+          +txt(142,154,en?"3. Trigger (Candle / Vol / BOS)":"3. Xác nhận (Nến / Vol / BOS)",U,10.5,"middle","800")
+          +arr(274,96,306,96,U)
+          +`<rect x="312" y="56" width="92" height="80" rx="14" fill="${U}" opacity=".92"/>`
+          +txt(358,92,"3 / 3","#fff",18,"middle","900")
+          +txt(358,114,en?"HIGH ODDS":"VÀO LỆNH","#fff",10,"middle","800");
         break;
-      case 1: // 2. Quy trình 1 lệnh (R:R 1:2)
-        body=
-          `<rect x="108" y="16" width="184" height="58" rx="4" fill="${U}" opacity=".18" stroke="${U}" stroke-width="1.2"/>`
-          +`<rect x="108" y="74" width="184" height="29" rx="4" fill="${D}" opacity=".18" stroke="${D}" stroke-width="1.2"/>`
-          +hline(74,T_,"3,2",104,296)
-          +txt(200,48,en?"Take Profit (+2R)":"Chốt lời TP (+2R)",U,10.5,"middle","800")
-          +txt(200,92,en?"Stop Loss (-1R)":"Cắt lỗ SL (-1R)",D,10,"middle","800")
-          +cdl(46,48,54,84,88,D)+cdl(78,66,84,72,102,U,12)+cdl(112,48,74,52,78,U)+cdl(146,24,52,26,56,U)
+      case 1: // 2. Quy trình 1 lệnh R:R >= 1:2
+        body=chartBg(false)
+          +`<rect x="148" y="22" width="256" height="88" rx="5" fill="${U}" opacity=".16" stroke="${U}" stroke-width="1.3"/>`
+          +`<rect x="148" y="110" width="256" height="44" rx="5" fill="${D}" opacity=".16" stroke="${D}" stroke-width="1.3"/>`
+          +hline(110,T_,"4,3",142,406)
+          +txt(276,68,en?"Take Profit (+2R)":"Chốt lời TP (+2R)",U,12,"middle","900")
+          +txt(276,136,en?"Stop Loss (-1R)":"Cắt lỗ SL (-1R)",D,11,"middle","900")
+          +series([
+            [54,60,82,86],[76,82,106,110],[98,106,124,128],[108,124,112,148],
+            [86,112,88,116],[62,88,66,92],[38,66,42,70],[24,42,26,46]
+          ],26,26,11,false)
           +pill(14,22,"R:R ≥ 1:2",A);
         break;
       case 2: // 3. Tính khối lượng (Position Sizing)
-        body=
-          `<rect x="16" y="18" width="134" height="96" rx="10" fill="${U}" opacity=".1" stroke="${U}" stroke-width="1.2"/>`
-          +txt(83,34,en?"Tight SL ($0.50)":"SL ngắn ($0.50)",U,9.5,"middle","800")
-          +`<rect x="44" y="46" width="78" height="26" rx="6" fill="${U}" opacity=".88"/>`
-          +txt(83,63,en?"20 Units":"20 Đơn vị","#fff",10.5,"middle","900")
-          +txt(83,96,en?"Risk = 1% ($10)":"Rủi ro = 1% ($10)",M,9,"middle")
-          +`<rect x="170" y="18" width="134" height="96" rx="10" fill="${H}" opacity=".1" stroke="${H}" stroke-width="1.2"/>`
-          +txt(237,34,en?"Wide SL ($1.00)":"SL xa ($1.00)",H,9.5,"middle","800")
-          +`<rect x="206" y="46" width="62" height="26" rx="6" fill="${H}" opacity=".88"/>`
-          +txt(237,63,en?"10 Units":"10 Đơn vị","#fff",10.5,"middle","900")
-          +txt(237,96,en?"Same 1% Risk ($10)":"Vẫn chỉ 1% ($10)",M,9,"middle");
+        body=chartBg(false,210)
+          +`<rect x="18" y="24" width="176" height="144" rx="12" fill="${U}" opacity=".11" stroke="${U}" stroke-width="1.4"/>`
+          +txt(106,48,en?"Tight Stop ($0.50)":"SL ngắn ($0.50)",U,11,"middle","800")
+          +`<rect x="46" y="68" width="120" height="38" rx="8" fill="${U}" opacity=".9"/>`
+          +txt(106,92,en?"20 Units":"20 Đơn vị","#fff",13,"middle","900")
+          +txt(106,136,en?"Fixed Risk = 1% ($10)":"Rủi ro cố định = 1% ($10)",T_,9.5,"middle")
+          +`<rect x="226" y="24" width="176" height="144" rx="12" fill="${H}" opacity=".11" stroke="${H}" stroke-width="1.4"/>`
+          +txt(314,48,en?"Wide Stop ($1.00)":"SL xa ($1.00)",H,11,"middle","800")
+          +`<rect x="262" y="68" width="104" height="38" rx="8" fill="${H}" opacity=".9"/>`
+          +txt(314,92,en?"10 Units":"10 Đơn vị","#fff",13,"middle","900")
+          +txt(314,136,en?"Same 1% Risk ($10)":"Vẫn chỉ rủi ro 1% ($10)",T_,9.5,"middle");
         break;
       case 3: // 4. Kỳ vọng toán học
-        body=
-          txt(160,20,en?"40% Win Rate × 1:2 R:R = Profitable!":"Thắng 40% × R:R 1:2 = Vẫn có lãi!",T_,10,"middle","800")
-          +`<rect x="20" y="34" width="160" height="24" rx="5" fill="${U}" opacity=".85"/>`
-          +txt(100,50,en?"4 Wins × +2R = +8R":"4 Thắng × +2R = +8R","#fff",9.5,"middle","800")
-          +`<rect x="20" y="66" width="120" height="24" rx="5" fill="${D}" opacity=".85"/>`
-          +txt(80,82,en?"6 Losses × -1R = -6R":"6 Thua × -1R = -6R","#fff",9.5,"middle","800")
-          +`<rect x="200" y="38" width="102" height="50" rx="10" fill="${U}" opacity=".16" stroke="${U}" stroke-width="1.5"/>`
-          +txt(251,60,"+2.0R",U,15,"middle","900")
-          +txt(251,76,en?"+0.2R / trade":"+0.2R / lệnh",U,9,"middle","700")
-          +txt(160,114,en?"Discipline beats high win-rate with bad R:R":"Kỷ luật R:R thắng tỷ lệ thắng cao nhưng R:R kém",M,8.8,"middle");
+        body=chartBg(false)
+          +txt(210,28,en?"40% Win Rate × 1:2 R:R = Profitable!":"Thắng 40% × R:R 1:2 = Vẫn có lãi đều!",T_,11.5,"middle","900")
+          +`<rect x="22" y="50" width="224" height="36" rx="7" fill="${U}" opacity=".88"/>`
+          +txt(134,73,en?"4 Wins × +2R = +8R":"4 Thắng × +2R = +8R","#fff",11,"middle","800")
+          +`<rect x="22" y="98" width="168" height="36" rx="7" fill="${D}" opacity=".88"/>`
+          +txt(106,121,en?"6 Losses × -1R = -6R":"6 Thua × -1R = -6R","#fff",11,"middle","800")
+          +`<rect x="266" y="54" width="132" height="76" rx="12" fill="${U}" opacity=".16" stroke="${U}" stroke-width="1.8"/>`
+          +txt(332,88,"+2.0R",U,20,"middle","900")
+          +txt(332,110,en?"+0.2R / trade":"+0.2R / lệnh",U,10.5,"middle","700")
+          +txt(210,168,en?"R:R discipline beats high win-rate with poor R:R":"Kỷ luật R:R luôn thắng tỷ lệ thắng cao nhưng R:R kém",M,9.5,"middle");
         break;
       case 4: // 5. Quản lý tâm lý (Dừng sau 2-3 lệnh thua)
-        body=
-          `<polyline points="18,30 74,48 122,74 166,94" fill="none" stroke="${D}" stroke-width="2.4"/>`
-          +`<circle cx="74" cy="48" r="4" fill="${D}"/><circle cx="122" cy="74" r="4" fill="${D}"/><circle cx="166" cy="94" r="4" fill="${D}"/>`
-          +txt(74,40,"-1R",D,8.5,"middle")+txt(122,66,"-2R",D,8.5,"middle")+txt(166,86,"-3R",D,8.5,"middle")
-          +`<line x1="184" y1="16" x2="184" y2="116" stroke="${H}" stroke-width="2" stroke-dasharray="4,3"/>`
-          +pill(194,38,en?"STOP FOR TODAY":"DỪNG NGÀY HÔM ĐÓ",H)
-          +`<polyline points="184,94 236,118 296,124" fill="none" stroke="${D}" stroke-width="1.6" stroke-dasharray="3,3" opacity=".5"/>`
-          +txt(248,108,en?"Revenge spiral ✕":"Gỡ gạc cháy TK ✕",D,8.8,"middle")
-          +txt(248,68,en?"Protect Capital &amp; Mind":"Giữ vốn &amp; Tâm lý",U,9.2,"middle","800");
+        body=chartBg(false)
+          +wave([[24,40],[94,68],[156,102],[214,134]],D,2.8)
+          +`<circle cx="94" cy="68" r="5" fill="${D}"/><circle cx="156" cy="102" r="5" fill="${D}"/><circle cx="214" cy="134" r="5" fill="${D}"/>`
+          +txt(94,56,"-1R",D,10,"middle")+txt(156,90,"-2R",D,10,"middle")+txt(214,122,"-3R",D,10,"middle")
+          +`<line x1="238" y1="18" x2="238" y2="176" stroke="${H}" stroke-width="2.2" stroke-dasharray="5,3"/>`
+          +pill(252,44,en?"STOP FOR TODAY":"DỪNG NGÀY HÔM ĐÓ",H)
+          +wave([[238,134],[306,162],[392,180]],D,1.8,"4,3")
+          +txt(324,154,en?"Revenge spiral ✕":"Gỡ gạc cháy TK ✕",D,9.8,"middle")
+          +txt(324,96,en?"Protect Capital & Mind ✓":"Bảo toàn vốn & Tâm lý ✓",U,10.5,"middle","800");
         break;
-      case 5: // 6. Các bẫy hay gặp (Tin mạnh / Quét 2 đầu)
-        body=
-          hline(44,M,"3,3",14,150)+hline(86,M,"3,3",14,150)
-          +cdl(40,56,62,74,80,D)+cdl(72,54,74,58,78,U)+cdl(104,58,60,72,78,D)
-          +cdl(154,14,66,58,118,H,14)+vol(154,32,H,14,.92)
-          +txt(154,12,en?"CPI / NFP Spike":"Tin lãi suất / NFP",H,8.8,"middle","800")
-          +txt(214,32,en?"Buy stops swept!":"Quét Buy Stop!",D,8.8,"start")
-          +txt(214,106,en?"Sell stops swept!":"Quét Sell Stop!",D,8.8,"start")
-          +pill(194,70,en?"Stand Aside / Size Down":"Đứng ngoài / Giảm Vol",A);
+      case 5: // 6. Các bẫy hay gặp (Tin mạnh CPI / NFP)
+        body=chartBg(true)
+          +hline(66,M,"3,3",14,186)+hline(112,M,"3,3",14,186)
+          +series([
+            [74,80,98,104,10],[72,98,78,102,11],[76,78,96,102,10],[74,96,80,100,9],
+            [76,80,94,98,11],
+            [18,86,78,142,38,1], // Giant News Spike
+            [68,78,92,98,16]
+          ],30,28,11,true)
+          +pill(144,18,en?"CPI / NFP News Spike":"Tin lãi suất / NFP",H)
+          +callout(236,38,170,22,en?"Buy Stops Swept!":"Quét Buy Stop!",D)
+          +callout(236,136,170,140,en?"Sell Stops Swept!":"Quét Sell Stop!",D)
+          +pill(242,88,en?"Stand Aside / Size Down":"Đứng ngoài / Giảm Vol",A);
         break;
     }
   }
-  return `<div class="ill-box"><svg viewBox="0 0 320 132" role="img" aria-label="${T("illCap")}">${bg}${body}</svg></div>`;
+  const zoomLbl=en?"🔍 Zoom":"🔍 Phóng to";
+  return `<div class="ill-box" data-zoom="1"><span class="ill-zoom-hint">${zoomLbl}</span><svg viewBox="0 0 420 192" role="img" aria-label="${T("illCap")}">${body}</svg></div>`;
 }
-
 /* =====================================================================
  * 4. LƯU TRỮ TRẠNG THÁI & CAPACITOR NATIVE BRIDGE
  * ===================================================================== */
@@ -2675,7 +3082,7 @@ function defaultState(){
     stats:{total:0,wins:0,byCat:{}},
     journal:[],
     chk:[false,false,false,false],
-    prefs:{lang:"",theme:"auto",sfx:true,mus:false,vib:true,blind:false,speed:1}
+    prefs:{lang:"",theme:"dark",sfx:true,mus:true,musVol:1,musV294:true,vib:true,blind:false,speed:1,wide:true,wave:true,labels:true}
   };
 }
 let S=defaultState();
@@ -2685,6 +3092,7 @@ function loadState(){
     if(raw){
       const p=JSON.parse(raw);
       S={...defaultState(),...p,daily:{...defaultState().daily,...(p.daily||{})},stats:{...defaultState().stats,...(p.stats||{})},prefs:{...defaultState().prefs,...(p.prefs||{})}};
+      if(!p.prefs||!p.prefs.musV294){S.prefs.mus=true;S.prefs.musV294=true;if(S.prefs.musVol==null)S.prefs.musVol=1;}
       // Di chuyển key byCat cũ sang canonical key nếu có
       const fixed={};
       for(const k in S.stats.byCat){
@@ -3023,12 +3431,41 @@ function applyTheme(){
 /* =====================================================================
  * 5. HỆ THỐNG ÂM THANH WEBAUDIO (SFX + NHẠC NỀN)
  * ===================================================================== */
-let ac=null,mg=null,mt=null,ci=0;
-const CH=[[220,277.2,329.6],[196,246.9,293.7],[174.6,220,261.6],[196,246.9,293.7]];
+let ac=null,mg=null,mFilt=null,mt=null,mStep=0,mHatBuf=null;
+// Warm Chill Lo-Fi Progression (8 bars: Fmaj7 -> G6 -> Em7 -> Am7 -> Dm7 -> G9 -> Cmaj7 -> C6)
+const BGM_BARS=[
+  {b:87.31, ch:[174.61,220.00,261.63,329.63], mel:[523.25,0,659.25,587.33,523.25,0,440.00,0]},
+  {b:98.00, ch:[196.00,246.94,293.66,329.63], mel:[587.33,0,659.25,783.99,659.25,0,587.33,0]},
+  {b:82.41, ch:[164.81,196.00,246.94,293.66], mel:[493.88,0,587.33,659.25,587.33,0,493.88,440.00]},
+  {b:110.00,ch:[220.00,261.63,329.63,392.00], mel:[523.25,0,440.00,523.25,659.25,0,523.25,0]},
+  {b:73.42, ch:[146.83,220.00,261.63,329.63], mel:[587.33,0,523.25,440.00,523.25,0,587.33,0]},
+  {b:98.00, ch:[196.00,246.94,293.66,349.23], mel:[659.25,0,587.33,493.88,587.33,659.25,783.99,0]},
+  {b:130.81,ch:[130.81,196.00,246.94,329.63], mel:[659.25,0,523.25,0,587.33,659.25,783.99,0]},
+  {b:130.81,ch:[164.81,196.00,261.63,329.63], mel:[880.00,0,783.99,659.25,587.33,0,523.25,0]}
+];
+const MUS_VOLS=[0.42,0.75,1.15];
+
 function ensureAC(){
   if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();
   if(ac.state==="suspended")ac.resume();
   return ac;
+}
+function ensureMusicBus(){
+  const c=ensureAC();
+  if(!mg){
+    mFilt=c.createBiquadFilter();
+    mFilt.type="lowpass";mFilt.frequency.value=1850;mFilt.Q.value=0.7;
+    mg=c.createGain();
+    mg.gain.value=0.0001;
+    mFilt.connect(mg);
+    mg.connect(c.destination);
+    // Short filtered noise buffer for gentle lo-fi shaker
+    const len=Math.floor(c.sampleRate*0.04);
+    mHatBuf=c.createBuffer(1,len,c.sampleRate);
+    const d=mHatBuf.getChannelData(0);
+    for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/(len*0.28));
+  }
+  return c;
 }
 function tone(fq,dur,vol,type="sine",delay=0){
   if(!S.prefs.sfx)return;
@@ -3060,43 +3497,116 @@ const SFX={
   warn:()=>tone(880,.06,.04,"square")
 };
 
-function playChord(){
-  if(!ac||!mg)return;
-  const t=ac.currentTime,c=CH[ci++%CH.length];
-  c.forEach(fq=>{
-    const o=ac.createOscillator(),g=ac.createGain();
-    o.type="sine";o.frequency.value=fq;
-    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.045,t+1.4);g.gain.linearRampToValueAtTime(0,t+4.1);
-    o.connect(g);g.connect(mg);o.start(t);o.stop(t+4.2);
-  });
-  const n=ac.createOscillator(),ng=ac.createGain();
-  n.type="triangle";n.frequency.value=c[2]*2;
-  ng.gain.setValueAtTime(0,t+2);ng.gain.linearRampToValueAtTime(.018,t+2.1);ng.gain.linearRampToValueAtTime(0,t+3.5);
-  n.connect(ng);ng.connect(mg);n.start(t+2);n.stop(t+3.6);
+function bgmNote(fq,t,dur,vol,type="triangle"){
+  if(!ac||!mFilt)return;
+  const o=ac.createOscillator(),g=ac.createGain();
+  o.type=type;o.frequency.setValueAtTime(fq,t);
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.linearRampToValueAtTime(vol,t+0.022);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(g);g.connect(mFilt);
+  o.start(t);o.stop(t+dur+0.03);
 }
-function setMusic(on){
-  S.prefs.mus=on;
+function bgmKick(t){
+  if(!ac||!mFilt)return;
+  const o=ac.createOscillator(),g=ac.createGain();
+  o.type="sine";
+  o.frequency.setValueAtTime(108,t);
+  o.frequency.exponentialRampToValueAtTime(42,t+0.11);
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.linearRampToValueAtTime(0.055,t+0.006);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+0.15);
+  o.connect(g);g.connect(mFilt);
+  o.start(t);o.stop(t+0.16);
+}
+function bgmHat(t,accent=false){
+  if(!ac||!mFilt||!mHatBuf)return;
+  const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();
+  s.buffer=mHatBuf;
+  f.type="highpass";f.frequency.value=5200;
+  g.gain.setValueAtTime(accent?0.016:0.009,t);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+0.038);
+  s.connect(f);f.connect(g);g.connect(mFilt);
+  s.start(t);
+}
+function tickMusic(){
+  if(!ac||!mFilt||!S.prefs.mus||document.hidden)return;
+  const t=ac.currentTime+0.03;
+  const barIdx=Math.floor(mStep/8)%BGM_BARS.length;
+  const sub=mStep%8;
+  const bar=BGM_BARS[barIdx];
+
+  // 1. Warm Electric Piano Chord on beat 1 (with subtle gentle strum)
+  if(sub===0){
+    bar.ch.forEach((fq,i)=>{
+      bgmNote(fq,t+i*0.028,2.55,0.024,"triangle");
+      bgmNote(fq,t+i*0.028,2.65,0.016,"sine");
+    });
+  }
+  // 2. Soft Warm Bass on beat 1 and syncopated beat 3.5
+  if(sub===0||sub===5){
+    bgmNote(bar.b,t,sub===0?1.35:0.85,0.048,"sine");
+  }
+  // 3. Cheerful Kalimba/Bell Melody + subtle soft echo
+  const mf=bar.mel[sub];
+  if(mf){
+    bgmNote(mf,t,0.48,0.024,"sine");
+    bgmNote(mf*2,t,0.22,0.006,"triangle");
+    bgmNote(mf,t+0.26,0.36,0.009,"sine");
+  }
+  // 4. Gentle Lo-Fi Groove (soft muted kick + whisper shaker)
+  if(sub===0||sub===4)bgmKick(t);
+  if(sub%2===1)bgmHat(t,sub===3||sub===7);
+  mStep=(mStep+1)%(BGM_BARS.length*8);
+}
+
+function setMusic(on,silentSave=false){
+  S.prefs.mus=!!on;
   clearInterval(mt);mt=null;
   if(on){
     try{
-      const c=ensureAC();
-      if(!mg){mg=c.createGain();mg.connect(c.destination)}
+      const c=ensureMusicBus();
+      const targetVol=MUS_VOLS[S.prefs.musVol!=null?S.prefs.musVol:1]||0.75;
       mg.gain.cancelScheduledValues(c.currentTime);
-      mg.gain.setTargetAtTime(1,c.currentTime,.2);
-      playChord();mt=setInterval(playChord,4000);
+      mg.gain.setTargetAtTime(targetVol,c.currentTime,0.25);
+      tickMusic();
+      mt=setInterval(tickMusic,355);
     }catch(e){}
   }else if(ac&&mg){
     mg.gain.cancelScheduledValues(ac.currentTime);
-    mg.gain.setTargetAtTime(0.0001,ac.currentTime,.15);
+    mg.gain.setTargetAtTime(0.0001,ac.currentTime,0.18);
   }
-  syncAudioUI();saveState();
+  syncAudioUI();
+  if(!silentSave)saveState();
 }
 function syncAudioUI(){
   $("btnSound").textContent=(S.prefs.sfx||S.prefs.mus)?"🔊":"🔇";
+  if($("btnPlayMus")){
+    $("btnPlayMus").classList.toggle("on",!!S.prefs.mus);
+    $("btnPlayMus").textContent=S.prefs.mus?"🎵":"🔇";
+  }
   $("swSfx").classList.toggle("on",S.prefs.sfx);$("swSfx").setAttribute("aria-checked",S.prefs.sfx);
   $("swMus").classList.toggle("on",S.prefs.mus);$("swMus").setAttribute("aria-checked",S.prefs.mus);
   $("swVib").classList.toggle("on",S.prefs.vib);$("swVib").setAttribute("aria-checked",S.prefs.vib);
   $("btnSpeed").textContent=S.prefs.speed==2?"2x (200ms)":"1x (420ms)";
+  if($("btnMusVol")){
+    const v=S.prefs.musVol!=null?S.prefs.musVol:1;
+    $("btnMusVol").textContent=v===0?T("volLow"):v===2?T("volHigh"):T("volMid");
+  }
+}
+
+// Auto-start Lo-Fi BGM seamlessly on the user's very first tap (Android WebView / Browser policy)
+let bgmArmed=false;
+function armFirstGestureBgm(){
+  if(bgmArmed)return;
+  bgmArmed=true;
+  const kick=()=>{
+    if(S.prefs.mus&&!mt)setMusic(true,true);
+    document.removeEventListener("pointerdown",kick,true);
+    document.removeEventListener("keydown",kick,true);
+  };
+  document.addEventListener("pointerdown",kick,true);
+  document.addEventListener("keydown",kick,true);
 }
 document.addEventListener("visibilitychange",()=>{
   if(!ac)return;
@@ -3109,7 +3619,7 @@ document.addEventListener("visibilitychange",()=>{
  * ===================================================================== */
 const cv=$("cv"),ctx=cv.getContext("2d");
 const fxCv=$("fxCv"),fxCtx=fxCv.getContext("2d");
-let lv=S.lv, cs=[], shown=0, done=false, timer=null, rafId=null, tapIdx=-1, hoverIdx=-1;
+let lv=S.lv, cs=[], leadCount=0, shown=0, done=false, timer=null, rafId=null, tapIdx=-1, hoverIdx=-1;
 let animCandle=null; // {idx, o, h, l, c, v} while forming smoothly at 60fps
 let activeSide=null, entryPrice=0, hintUsed=false, lastOutcome=null;
 let mode="campaign"; // "campaign" | "arena" | "blitz" | "review"
@@ -3142,9 +3652,26 @@ function spawnParticles(kind="win",count=34){
   }
   if(!fxRaf)stepFx();
 }
+function clearFx(){
+  cancelAnimationFrame(fxRaf);fxRaf=null;
+  parts=[];
+  fxCtx.save();
+  fxCtx.setTransform(1,0,0,1,0,0);
+  fxCtx.clearRect(0,0,fxCv.width,fxCv.height);
+  fxCtx.restore();
+  const fl=$("floatLayer");if(fl)fl.innerHTML="";
+}
 function stepFx(){
   const W=fxCv.clientWidth, H=fxCv.clientHeight;
-  fxCtx.clearRect(0,0,W,H);
+  const dpr=window.devicePixelRatio||1;
+  const tw=Math.round(W*dpr), th=Math.round(H*dpr);
+  if(tw&&th&&(fxCv.width!==tw||fxCv.height!==th)){
+    fxCv.width=tw;fxCv.height=th;fxCtx.setTransform(dpr,0,0,dpr,0,0);
+  }else{
+    fxCtx.save();fxCtx.setTransform(1,0,0,1,0,0);
+    fxCtx.clearRect(0,0,fxCv.width,fxCv.height);
+    fxCtx.restore();
+  }
   for(let i=parts.length-1;i>=0;i--){
     const p=parts[i];
     p.x+=p.vx;p.y+=p.vy;p.vy+=.15;p.vx*=.985;p.rot+=p.vr;p.life-=p.dec;
@@ -3159,7 +3686,12 @@ function stepFx(){
     fxCtx.restore();
   }
   if(parts.length)fxRaf=requestAnimationFrame(stepFx);
-  else{fxRaf=null;fxCtx.clearRect(0,0,W,H)}
+  else{
+    fxRaf=null;
+    fxCtx.save();fxCtx.setTransform(1,0,0,1,0,0);
+    fxCtx.clearRect(0,0,fxCv.width,fxCv.height);
+    fxCtx.restore();
+  }
 }
 
 function spawnFloat(text,cls="win",topPct=46){
@@ -3210,7 +3742,7 @@ function renderEquityVal(val){
 function build(l){
   const all=l.hist.concat(l.fut);
   let prev=l.p0||99;
-  return all.map((c,i)=>{
+  const core=all.map((c,i)=>{
     const o=prev;prev=c;
     const w=(.6+((i*7)%5)*.3)*(l.s||1);
     const k={o,c,h:Math.max(o,c)+w,l:Math.min(o,c)-w,v:50+((i*13)%7)*5};
@@ -3220,27 +3752,166 @@ function build(l){
     k.l=Math.min(k.l,k.o,k.c);
     return k;
   });
+
+  if(!S.prefs.wide){leadCount=0;return core}
+
+  // Tạo 12 nến ngữ cảnh vĩ mô (Macro Lead-in Waves) nối liền mạch vào nến đầu tiên để thấy rõ con sóng lớn
+  const leadN=12;
+  leadCount=leadN;
+  const hn0=l.hist.length;
+  const histCore=core.slice(0,hn0);
+  const hMin=Math.min(...histCore.map(c=>c.l)), hMax=Math.max(...histCore.map(c=>c.h));
+  const span=Math.max(1e-4,hMax-hMin);
+  const p0=core[0].o;
+  const dec=l.dec!=null?l.dec:1;
+  const rd=v=>+v.toFixed(dec);
+
+  // Deterministic PRNG per level so the macro wave stays consistent across reloads
+  let seed=((l.id>=0?l.id:Math.floor(Math.abs(p0)*100))+19)*48271%2147483647;
+  const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+
+  const earlyDelta=l.hist[Math.min(4,hn0-1)]-p0;
+  const dir=earlyDelta>span*0.08?1:(earlyDelta<-span*0.08?-1:(rnd()>=0.5?1:-1));
+  const amp=span*0.42;
+  // 2-wave macro contour approaching p0 smoothly (offset from p0, ending at 0)
+  const waveRel=[-0.88,-0.62,-0.32,-0.12,-0.38,-0.66,-0.52,-0.22,0.08,-0.24,-0.16,0.0];
+  const loClamp=hMin-span*0.24, hiClamp=hMax+span*0.24;
+  const clamp=v=>Math.max(loClamp,Math.min(hiClamp,v));
+
+  const lead=[];
+  let lp=clamp(p0+dir*waveRel[0]*amp - dir*0.18*amp);
+  for(let i=0;i<leadN;i++){
+    const jitter=(i===leadN-1)?0:(rnd()-0.5)*span*0.07;
+    const closeP=(i===leadN-1)?p0:clamp(p0+dir*waveRel[i]*amp+jitter);
+    const o=rd(lp), c=rd(closeP);
+    const wick=(0.045+rnd()*0.055)*span;
+    const h=rd(Math.min(hiClamp,Math.max(o,c)+wick));
+    const lo=rd(Math.max(loClamp,Math.min(o,c)-wick));
+    const v=Math.round(42+rnd()*48);
+    lead.push({o,c,h,l:lo,v,isLead:true});
+    lp=closeP;
+  }
+  return lead.concat(core);
 }
 
-function drawPill(text,x,y,bg,fg,maxW,usedYs){
-  if(!text)return;
-  ctx.font="bold 11px system-ui";
-  const tw=ctx.measureText(text).width+10, th=18;
-  let px=Math.max(4,Math.min(x,maxW-tw-4));
-  let py=Math.max(th+2,y);
-  for(let tries=0;tries<4;tries++){
-    const clash=usedYs.some(u=>Math.abs(u.y-py)<19&&Math.abs(u.x-px)<(u.w+tw)/2);
-    if(!clash)break;
-    py+=20;
+/* Tìm các đỉnh/đáy sóng chính (Swing ZigZag) để vẽ đường con sóng rõ nét */
+function calcSwings(arr, count){
+  if(count<4)return [];
+  const vis=arr.slice(0,count);
+  const mn=Math.min(...vis.map(c=>c.l)), mx=Math.max(...vis.map(c=>c.h));
+  const thr=Math.max(1e-6,(mx-mn)*0.15);
+  const pts=[];
+  let dir=0, lastIdx=0, lastP=vis[0].c, lastType="m";
+  for(let i=1;i<count;i++){
+    const c=vis[i];
+    if(dir===0){
+      if(c.h-lastP>=thr){pts.push({i:lastIdx,p:vis[lastIdx].l,t:"l"});dir=1;lastIdx=i;lastP=c.h;lastType="h"}
+      else if(lastP-c.l>=thr){pts.push({i:lastIdx,p:vis[lastIdx].h,t:"h"});dir=-1;lastIdx=i;lastP=c.l;lastType="l"}
+    }else if(dir===1){
+      if(c.h>=lastP){lastIdx=i;lastP=c.h}
+      else if(lastP-c.l>=thr){
+        pts.push({i:lastIdx,p:lastP,t:"h"});
+        dir=-1;lastIdx=i;lastP=c.l;lastType="l";
+      }
+    }else{
+      if(c.l<=lastP){lastIdx=i;lastP=c.l}
+      else if(c.h-lastP>=thr){
+        pts.push({i:lastIdx,p:lastP,t:"l"});
+        dir=1;lastIdx=i;lastP=c.h;lastType="h";
+      }
+    }
   }
-  usedYs.push({x:px,y:py,w:tw});
-  ctx.fillStyle=bg;
+  pts.push({i:lastIdx,p:lastP,t:lastType});
+  if(lastIdx!==count-1){
+    const lc=vis[count-1];
+    pts.push({i:count-1,p:dir===1?lc.l:lc.h,t:"c"});
+  }
+  return pts;
+}
+
+function rectOverlap(ax1,ay1,ax2,ay2,bx1,by1,bx2,by2){
+  const ox=Math.max(0,Math.min(ax2,bx2)-Math.max(ax1,bx1));
+  const oy=Math.max(0,Math.min(ay2,by2)-Math.max(ay1,by1));
+  return ox*oy;
+}
+
+function drawPill(text,ax,ay,bg,fg,maxW,usedRects,candleBoxes,ph,prefSide){
+  if(!text)return;
+  ctx.font="bold 9.5px system-ui";
+  const tw=Math.ceil(ctx.measureText(text).width)+10, th=15;
+  const minY=4, maxY=Math.max(minY+th, (ph||160)-th-4);
+  const clampX=x=>Math.max(4,Math.min(x,maxW-tw-4));
+  const clampY=y=>Math.max(minY,Math.min(y,maxY));
+
+  // Build candidate positions around the anchor (preferring empty space away from candles)
+  const cands=[];
+  const cx0=clampX(ax-tw/2);
+  const aboveY=clampY(ay-th-14), belowY=clampY(ay+14);
+  const topY=minY+2, botY=maxY-2;
+  if(prefSide==="top"){
+    cands.push([cx0,aboveY],[cx0,topY],[clampX(ax+12),aboveY],[clampX(ax-tw-12),aboveY],[cx0,belowY],[cx0,botY]);
+  }else if(prefSide==="bot"){
+    cands.push([cx0,belowY],[cx0,botY],[clampX(ax+12),belowY],[clampX(ax-tw-12),belowY],[cx0,aboveY],[cx0,topY]);
+  }else if(prefSide==="left"){
+    cands.push([4,clampY(ay-th-4)],[4,clampY(ay+5)],[4,topY],[4,botY],[clampX(maxW-tw-4),clampY(ay-th-4)]);
+  }else{
+    cands.push([cx0,aboveY],[cx0,belowY],[cx0,topY],[cx0,botY],[clampX(ax-tw-14),clampY(ay-th/2)],[clampX(ax+14),clampY(ay-th/2)]);
+  }
+  // Extra fallback slots in top/bottom empty margins
+  cands.push(
+    [4,topY],[clampX(maxW*0.35),topY],[clampX(maxW-tw-4),topY],
+    [4,botY],[clampX(maxW*0.35),botY],[clampX(maxW-tw-4),botY]
+  );
+
+  let best=null, bestCost=1e18;
+  for(const [px,py] of cands){
+    const x1=px, y1=py, x2=px+tw, y2=py+th;
+    let cost=0;
+    // Heavy penalty for overlapping any already-placed pill
+    for(const u of usedRects){
+      if(rectOverlap(x1-2,y1-2,x2+2,y2+2,u.x1,u.y1,u.x2,u.y2)>0) cost+=100000;
+    }
+    // Strong penalty for overlapping any visible candle body/wick
+    if(candleBoxes){
+      for(const cb of candleBoxes){
+        const ov=rectOverlap(x1-1,y1-1,x2+1,y2+1,cb.x1,cb.y1,cb.x2,cb.y2);
+        if(ov>0) cost+=ov*22;
+      }
+    }
+    // Light distance preference so the pill stays close to its anchor when space is clear
+    const dist=Math.hypot((x1+x2)/2-ax,(y1+y2)/2-ay);
+    cost+=dist*0.45;
+    if(cost<bestCost){bestCost=cost;best={x1,y1,x2,y2}}
+  }
+
+  const {x1,y1,x2,y2}=best;
+  usedRects.push(best);
+
+  // Draw sleek leader line from pill edge to anchor if separated
+  const pcx=(x1+x2)/2, pcy=(y1+y2)/2;
+  const dAnch=Math.hypot(pcx-ax,pcy-ay);
+  if(dAnch>14&&prefSide!=="left"){
+    const lx=Math.max(x1+4,Math.min(x2-4,ax));
+    const ly=(ay<y1)?y1:(ay>y2?y2:pcy);
+    ctx.save();
+    ctx.strokeStyle=bg;ctx.globalAlpha=0.72;ctx.lineWidth=1.1;ctx.setLineDash([2,2]);
+    ctx.beginPath();ctx.moveTo(lx,ly);ctx.lineTo(ax,ay);ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle=bg;ctx.beginPath();ctx.arc(ax,ay,2.2,0,7);ctx.fill();
+    ctx.restore();
+  }
+
+  // Draw compact semi-transparent pill with crisp outline
+  ctx.save();
+  ctx.fillStyle=bg;ctx.globalAlpha=0.88;
   ctx.beginPath();
-  if(ctx.roundRect)ctx.roundRect(px,py-th+3,tw,th,5);
-  else ctx.rect(px,py-th+3,tw,th);
+  if(ctx.roundRect)ctx.roundRect(x1,y1,tw,th,4);
+  else ctx.rect(x1,y1,tw,th);
   ctx.fill();
+  ctx.globalAlpha=1;
   ctx.fillStyle=fg;
-  ctx.fillText(text,px+5,py-1);
+  ctx.fillText(text,x1+5,y1+th-4);
+  ctx.restore();
 }
 
 function draw(hl){
@@ -3277,12 +3948,12 @@ function draw(hl){
   ctx.beginPath();ctx.moveTo(plotW,0);ctx.lineTo(plotW,H);ctx.stroke();
 
   // 2. Đường phân cách lịch sử / tương lai + Phiên giao dịch (AMD) + Volume Profile (VPOC/HVN/LVN)
-  const hn=l0.hist.length, sx=st*(hn+.5);
+  const ld=leadCount, hn=ld+l0.hist.length, sx=st*(hn+.5);
   if(l0.sess){
     const sBands=[
-      {a:0,b:4.5,col:"rgba(148,163,184,.09)",vi:"Á (Tích lũy)",en:"Asia (A)"},
-      {a:4.5,b:8.5,col:"rgba(245,158,11,.10)",vi:"Âu (Thao túng)",en:"London (M)"},
-      {a:8.5,b:hn-.5,col:"rgba(34,197,94,.09)",vi:"Mỹ (Phân phối)",en:"NY (D)"}
+      {a:ld+0,b:ld+4.5,col:"rgba(148,163,184,.09)",vi:"Á (Tích lũy)",en:"Asia (A)"},
+      {a:ld+4.5,b:ld+8.5,col:"rgba(245,158,11,.10)",vi:"Âu (Thao túng)",en:"London (M)"},
+      {a:ld+8.5,b:hn-.5,col:"rgba(34,197,94,.09)",vi:"Mỹ (Phân phối)",en:"NY (D)"}
     ];
     ctx.font="bold 9.5px system-ui";
     sBands.forEach(sb=>{
@@ -3293,9 +3964,9 @@ function draw(hl){
   }
   if(l0.week){
     const wDays=[
-      {a:0,b:3.5,col:"rgba(148,163,184,.08)",vi:"T2–T3",en:"Mon–Tue"},
-      {a:3.5,b:7.5,col:"rgba(245,158,11,.10)",vi:"Thứ 4 (Giữa tuần)",en:"Wed (Mid-Week)"},
-      {a:7.5,b:cs.length,col:"rgba(34,197,94,.08)",vi:"T5–T6",en:"Thu–Fri"}
+      {a:ld+0,b:ld+3.5,col:"rgba(148,163,184,.08)",vi:"T2–T3",en:"Mon–Tue"},
+      {a:ld+3.5,b:ld+7.5,col:"rgba(245,158,11,.10)",vi:"Thứ 4 (Giữa tuần)",en:"Wed (Mid-Week)"},
+      {a:ld+7.5,b:cs.length,col:"rgba(34,197,94,.08)",vi:"T5–T6",en:"Thu–Fri"}
     ];
     ctx.font="bold 9.5px system-ui";
     wDays.forEach(wd=>{
@@ -3343,7 +4014,7 @@ function draw(hl){
     (l0.hl||[]).forEach(h=>{
       if(h.k!="zone")return;
       const yTop=Math.min(y(h.y1),y(h.y2)), yBot=Math.max(y(h.y1),y(h.y2));
-      const x1=st*((h.i1||0)+1)-bw/2, x2=hl?plotW:sx;
+      const x1=st*((h.i1||0)+ld+1)-bw/2, x2=hl?plotW:sx;
       ctx.fillStyle="rgba(245,158,11,.18)";
       ctx.fillRect(x1,yTop,Math.max(10,x2-x1),Math.max(4,yBot-yTop));
       ctx.strokeStyle=hc;ctx.lineWidth=1.2;ctx.strokeRect(x1,yTop,Math.max(10,x2-x1),Math.max(4,yBot-yTop));
@@ -3351,9 +4022,11 @@ function draw(hl){
   }
 
   const drawCount=animCandle?Math.max(shown,animCandle.idx+1):shown;
+  const candleBoxes=[];
   for(let i=0;i<drawCount;i++){
     const c=(animCandle&&i===animCandle.idx)?animCandle:cs[i];
     const x=st*(i+1), bull=c.c>=c.o, col=bull?up:dn;
+    candleBoxes.push({x1:x-bw/2-2,y1:y(c.h)-2,x2:x+bw/2+2,y2:y(c.l)+2});
     if(i==hoverIdx){
       ctx.fillStyle=isDarkEffective()?"rgba(255,255,255,.06)":"rgba(15,23,42,.05)";
       ctx.fillRect(x-st/2,0,st,H);
@@ -3437,7 +4110,7 @@ function draw(hl){
     const top=ph+8, hgt=H-top-4, zy=top+hgt/2;
     ctx.strokeStyle=bd;ctx.lineWidth=1;ctx.strokeRect(0,top,plotW,hgt);
     ctx.beginPath();ctx.moveTo(0,zy);ctx.lineTo(plotW,zy);ctx.stroke();
-    const dArr=cs.map((c,i)=>l0.delta&&l0.delta[i]!=null?l0.delta[i]:Math.round((c.c-c.o)*18));
+    const dArr=cs.map((c,i)=>l0.delta&&i>=ld&&l0.delta[i-ld]!=null?l0.delta[i-ld]:Math.round((c.c-c.o)*18));
     const mxD=Math.max(...dArr.map(v=>Math.abs(v)),10), sc=(hgt/2-4)/mxD;
     for(let i=0;i<shown;i++){
       const x=st*(i+1), dv=dArr[i], bh=Math.abs(dv)*sc;
@@ -3450,6 +4123,34 @@ function draw(hl){
     ctx.fillStyle=ac;ctx.font="bold 10.5px system-ui";ctx.fillText("Order Flow Delta",5,top+12);
   }else{
     ctx.fillStyle=mut;ctx.font="10.5px system-ui";ctx.fillText("Vol",5,ph+13);
+  }
+
+
+  // Đường Con Sóng (Swing Wave Structure) giúp nhìn bao quát đỉnh/đáy sóng cực rõ
+  const hasElliott=(l0.hl||[]).some(h=>h.k=="w");
+  if(S.prefs.wave&&!(hl&&hasElliott)){
+    const sw=calcSwings(cs,drawCount);
+    if(sw.length>=2){
+      ctx.save();
+      ctx.strokeStyle=isDarkEffective()?"rgba(56,189,248,.62)":"rgba(37,99,235,.55)";
+      ctx.lineWidth=2;ctx.lineJoin="round";ctx.lineCap="round";
+      if(isDarkEffective()){ctx.shadowColor="rgba(56,189,248,.55)";ctx.shadowBlur=6}
+      ctx.beginPath();
+      sw.forEach((p,idx)=>{
+        const px=st*(p.i+1), py=y(p.p);
+        idx?ctx.lineTo(px,py):ctx.moveTo(px,py);
+      });
+      ctx.stroke();
+      ctx.shadowBlur=0;
+      sw.forEach((p,idx)=>{
+        if(idx===0||idx===sw.length-1)return;
+        const px=st*(p.i+1), py=y(p.p);
+        ctx.fillStyle=p.t==="h"?dn:up;
+        ctx.beginPath();ctx.arc(px,py,3.1,0,7);ctx.fill();
+        ctx.strokeStyle=card;ctx.lineWidth=1.1;ctx.stroke();
+      });
+      ctx.restore();
+    }
   }
 
   // Live Price Horizontal Dotted Line + Glowing Tip + Right Y-Axis Live Tag
@@ -3473,6 +4174,9 @@ function draw(hl){
     ctx.fillStyle="#fff";ctx.font="bold 9.5px system-ui";
     ctx.fillText(fmtP(lc.c,l0.dec),plotW+4,ty+3);
   }
+  const sharedUsedYs=[];
+  // Reserve top-right LIVE badge area so pills never collide with it
+  sharedUsedYs.push({x1:plotW-56,y1:2,x2:plotW,y2:22});
   if(activeSide&&entryPrice){
     const ey=y(entryPrice), col=activeSide=="buy"?up:dn;
     ctx.strokeStyle=col;ctx.lineWidth=1.5;ctx.setLineDash([5,3]);
@@ -3483,12 +4187,15 @@ function draw(hl){
     const pct=(rawMove/entryPrice*100);
     const liveCol=rawMove>=0?up:dn;
     const tag=(activeSide=="buy"?"BUY ":"SELL ")+fmtP(entryPrice,l0.dec)+" ("+(pct>=0?"+":"")+pct.toFixed(2)+"%)";
-    drawPill(tag,sx+4,Math.min(ph-10,Math.max(22,ey-4)),liveCol,"#fff",plotW,[]);
+    if(S.prefs.labels!==false){
+      const prefE=(ey>ph*0.5)?"top":"bot";
+      drawPill(tag,sx+st*1.5,ey,liveCol,"#fff",plotW,sharedUsedYs,candleBoxes,ph,prefE);
+    }
   }
 
   (l0.hl||[]).forEach(h=>{
     if(h.k!="w")return;
-    const P=h.pts.filter(p=>hl||(p[0]<hn&&p[0]<shown)), pt=p=>[st*(p[0]+1),y(cs[p[0]][p[1]])];
+    const P=h.pts.filter(p=>hl||((p[0]+ld)<hn&&(p[0]+ld)<shown)), pt=p=>[st*(p[0]+ld+1),y(cs[p[0]+ld][p[1]])];
     if(P.length<2)return;
     ctx.strokeStyle=hc;ctx.lineWidth=2.8;ctx.lineJoin="round";ctx.beginPath();
     P.forEach((p,i)=>{const[a,b]=pt(p);i?ctx.lineTo(a,b):ctx.moveTo(a,b)});ctx.stroke();
@@ -3510,24 +4217,31 @@ function draw(hl){
   }
 
   if(hl){
-    const usedYs=[];
+    const usedYs=sharedUsedYs, showL=S.prefs.labels!==false;
     (l0.hl||[]).forEach((h,idx)=>{
       const lbl=(lt.hl&&lt.hl[idx])||h.t||"";
-      ctx.strokeStyle=hc;ctx.fillStyle=hc;ctx.lineWidth=2;
+      ctx.strokeStyle=hc;ctx.fillStyle=hc;ctx.lineWidth=1.8;
       if(h.k=="w")return;
       if(h.k=="h"){
         ctx.beginPath();ctx.moveTo(0,y(h.y));ctx.lineTo(plotW,y(h.y));ctx.stroke();
-        drawPill(lbl,6,y(h.y)-4,"rgba(217,119,6,.92)","#fff",plotW,usedYs);
+        if(showL)drawPill(lbl,12,y(h.y),"rgba(217,119,6,.92)","#fff",plotW,usedYs,candleBoxes,ph,"left");
       }else if(h.k=="zone"){
-        drawPill(lbl,st*((h.i1||0)+1),Math.min(y(h.y1),y(h.y2))-4,"rgba(217,119,6,.92)","#fff",plotW,usedYs);
+        const zTop=Math.min(y(h.y1),y(h.y2)), zBot=Math.max(y(h.y1),y(h.y2));
+        const zx=st*((h.i1||0)+ld+2);
+        const prefZ=(zTop>ph-zBot)?"top":"bot";
+        if(showL)drawPill(lbl,zx,prefZ==="top"?zTop:zBot,"rgba(217,119,6,.92)","#fff",plotW,usedYs,candleBoxes,ph,prefZ);
       }else if(h.k=="trend"){
-        const a=cs[h.a],b=cs[h.b],g=h.m?"h":"l";
-        ctx.beginPath();ctx.moveTo(st*(h.a+1),y(a[g]));ctx.lineTo(st*(h.b+1),y(b[g]));ctx.stroke();
-        drawPill(lbl||(curLang()==="en"?(h.m?"Downtrend":"Uptrend"):(h.m?"Xu hướng giảm":"Xu hướng tăng")),st*(h.a+1),y(a[g])+(h.m?-8:22),"rgba(217,119,6,.92)","#fff",plotW,usedYs);
+        const ai=h.a+ld, bi=h.b+ld, a=cs[ai], b=cs[bi], g=h.m?"h":"l";
+        ctx.beginPath();ctx.moveTo(st*(ai+1),y(a[g]));ctx.lineTo(st*(bi+1),y(b[g]));ctx.stroke();
+        const tLbl=lbl||(curLang()==="en"?(h.m?"Downtrend":"Uptrend"):(h.m?"Xu hướng giảm":"Xu hướng tăng"));
+        if(showL)drawPill(tLbl,st*((ai+bi)/2+1),y((a[g]+b[g])/2),"rgba(217,119,6,.92)","#fff",plotW,usedYs,candleBoxes,ph,h.m?"top":"bot");
       }else if(h.k=="c"){
-        const c=cs[h.i],x=st*(h.i+1),rad=Math.max(15,(y(c.l)-y(c.h))/2+6);
+        const ci_=h.i+ld, c=cs[ci_], x=st*(ci_+1), rad=Math.max(12,(y(c.l)-y(c.h))/2+4);
         ctx.beginPath();ctx.arc(x,(y(c.h)+y(c.l))/2,rad,0,7);ctx.stroke();
-        drawPill(lbl,x-36,Math.max(20,y(c.h)-10),"rgba(217,119,6,.92)","#fff",plotW,usedYs);
+        const topSpace=y(c.h), botSpace=ph-y(c.l);
+        const prefC=(botSpace>=topSpace)?"bot":"top";
+        const anchY=(prefC==="bot")?y(c.l)+rad*0.35:y(c.h)-rad*0.35;
+        if(showL)drawPill(lbl,x,anchY,"rgba(217,119,6,.92)","#fff",plotW,usedYs,candleBoxes,ph,prefC);
       }
     });
   }
@@ -3557,10 +4271,10 @@ cv.addEventListener("pointerleave",()=>updateHover(-1));
 cv.addEventListener("click",e=>{
   const l=curLevel();if(!l.tap||done)return;
   const i=idxFromEvent(e);
-  if(i<0||i>=l.hist.length)return;
+  if(i<0||i>=leadCount+l.hist.length)return;
   done=true;tapIdx=i;shown=cs.length;
   SFX.order("buy");haptic("heavy");
-  const ok=i==l.tap;
+  const ok=i==(l.tap+leadCount);
   finishRound(ok,{type:"tap",ok,chosen:i+1},"TAP");
 });
 
@@ -3601,6 +4315,18 @@ function applyStaticText(){
   $("btnBlind").textContent=T("btnBlind");
   $("btnHint").textContent=T("btnHint");
   $("btnSkip").textContent=T("btnSkip");
+  if($("btnWide")){
+    $("btnWide").textContent=S.prefs.wide?T("btnWide"):T("btnZoom");
+    $("btnWide").classList.toggle("on",!!S.prefs.wide);
+  }
+  if($("btnWave")){
+    $("btnWave").textContent=T("btnWave");
+    $("btnWave").classList.toggle("on",!!S.prefs.wave);
+  }
+  if($("btnLbl")){
+    $("btnLbl").textContent=T("btnLbl");
+    $("btnLbl").classList.toggle("on",S.prefs.labels!==false);
+  }
   $("tapTip").textContent=T("tapTip");
   $("riskLbl").textContent=T("riskLbl");
   $("b1").textContent=T("btnBuy");
@@ -3678,6 +4404,9 @@ function applyStaticText(){
   $("setSfxS").textContent=T("setSfxS");
   $("setMusT").textContent=T("setMusT");
   $("setMusS").textContent=T("setMusS");
+  $("setMusVolT").textContent=T("setMusVolT");
+  $("setMusVolS").textContent=T("setMusVolS");
+  syncAudioUI();
   $("setVibT").textContent=T("setVibT");
   $("setVibS").textContent=T("setVibS");
   $("setSpdT").textContent=T("setSpdT");
@@ -3763,9 +4492,10 @@ function applyLanguage(newLang,silent=false){
 
 function loadLevel(){
   const l=curLevel();
-  cs=build(l);shown=l.hist.length;done=false;tapIdx=-1;hoverIdx=-1;
+  cs=build(l);shown=leadCount+l.hist.length;done=false;tapIdx=-1;hoverIdx=-1;
+  $("tabPlay").classList.remove("has-res");
   activeSide=null;entryPrice=0;hintUsed=false;lastOutcome=null;
-  stopCandleAnim();
+  stopCandleAnim();clearFx();
   $("cvWrap").classList.remove("in-win","in-lose");
   $("cvCard").classList.remove("shake");
 
@@ -3783,6 +4513,10 @@ function loadLevel(){
   $("tapTip").classList.toggle("hide",!l.tap);
   $("b1").disabled=$("b2").disabled=false;
   $("ohlcHud").classList.remove("show");
+  if($("pnlLed")){
+    $("pnlLed").className="pnl-led";
+    $("pnlLed").textContent=curLang()==="en"?"READY · Pick BUY (Long) or SELL (Short)":"SẴN SÀNG · Chọn MUA (Long) hoặc BÁN (Short)";
+  }
 
   $("endlessBar").classList.toggle("hide",mode!=="endless");
   $("arenaBar").classList.toggle("hide",mode!=="arena");
@@ -3815,10 +4549,10 @@ function pick(side){
   SFX.order(side);haptic("heavy");
   const l=curLevel();
   activeSide=side;
-  entryPrice=cs[l.hist.length-1].c;
+  entryPrice=cs[leadCount+l.hist.length-1].c;
   $("btnSkip").classList.remove("hide");
   const perCandleMs=(mode==="blitz")?130:(S.prefs.speed==2?185:390);
-  let idx=l.hist.length;
+  let idx=leadCount+l.hist.length;
   let cStart=performance.now();
 
   function stepCandle(now){
@@ -3839,10 +4573,17 @@ function pick(side){
     const curV=Math.round(target.v*Math.min(1,.25+p*.75));
     animCandle={idx,o:target.o,h:curH,l:curL,c:curC,v:curV};
 
-    // Dynamic green/red border glow matching live floating PnL
+    // Dynamic green/red border glow & LED bar matching live floating PnL
     const floating=(side=="buy"?(curC-entryPrice):(entryPrice-curC));
     $("cvWrap").classList.toggle("in-win",floating>0);
     $("cvWrap").classList.toggle("in-lose",floating<0);
+    if($("pnlLed")){
+      const pct=(floating/Math.max(1e-6,entryPrice)*100);
+      const rAmt=Math.round(S.equity*(S.risk/100));
+      const est=Math.round((floating>=0?1:-1)*Math.min(2,Math.abs(pct)*1.8)*rAmt);
+      $("pnlLed").className="pnl-led "+(floating>=0?"pos":"neg");
+      $("pnlLed").textContent=`${side.toUpperCase()} @ ${fmtP(entryPrice,l.dec)}  |  PnL: ${est>=0?"+$":"-$"}${Math.abs(est).toLocaleString()} (${pct>=0?"+":""}${pct.toFixed(2)}%)`;
+    }
 
     draw(false);
     if(p>=1){
@@ -4119,7 +4860,8 @@ function finishRound(win,moveObj,sideLabel){
   $("choose").classList.add("hide");
   $("tapTip").classList.add("hide");
   $("out").classList.remove("hide");
-  requestAnimationFrame(()=>$("cvCard").scrollIntoView({behavior:"smooth",block:"start"}));
+  $("tabPlay").classList.add("has-res");
+  setTimeout(()=>{draw(true);$("cvCard").scrollIntoView({behavior:"smooth",block:"start"})},230);
   $("pnlTag").className="pnl-tag "+(win?"win":"lose");
   $("pnlTag").textContent=(pnl>=0?"+$":"-$")+Math.abs(pnl).toLocaleString()+(xpGain?` · +${xpGain} XP`:"");
 
@@ -4572,7 +5314,7 @@ function openLibSub(sub){
 }
 function switchTab(tab){
   if(tab!=="play"){
-    stopCandleAnim();
+    stopCandleAnim();clearFx();
     if(mode==="blitz"&&!blitz.over){stopBlitzTimer();mode="campaign"}
   }
   curTab=tab;
@@ -4612,6 +5354,29 @@ $("btnHint").onclick=()=>{
   $("hintBox").textContent=getHintText(curLevel());
   $("hintBox").classList.remove("hide");
   draw(false);
+};
+$("btnWide").onclick=()=>{
+  SFX.click();haptic("light");
+  S.prefs.wide=!S.prefs.wide;saveState();
+  $("btnWide").textContent=S.prefs.wide?T("btnWide"):T("btnZoom");
+  $("btnWide").classList.toggle("on",!!S.prefs.wide);
+  const wasDone=done, wasOut=!$("out").classList.contains("hide");
+  const l=curLevel();
+  cs=build(l);
+  shown=wasDone?cs.length:(leadCount+l.hist.length);
+  draw(wasDone&&wasOut);
+};
+$("btnWave").onclick=()=>{
+  SFX.click();haptic("light");
+  S.prefs.wave=!S.prefs.wave;saveState();
+  $("btnWave").classList.toggle("on",!!S.prefs.wave);
+  draw(done&&shown>=cs.length&&!$("out").classList.contains("hide"));
+};
+$("btnLbl").onclick=()=>{
+  SFX.click();haptic("light");
+  S.prefs.labels=(S.prefs.labels===false);saveState();
+  $("btnLbl").classList.toggle("on",S.prefs.labels!==false);
+  draw(done&&shown>=cs.length&&!$("out").classList.contains("hide"));
 };
 $("btnBlind").onclick=()=>{
   if(mode==="arena")return;
@@ -4683,6 +5448,22 @@ $("msSearch").oninput=e=>renderMs(e.target.value);
 $("btnResetChk").onclick=()=>{SFX.click();S.chk=[false,false,false,false];saveState();renderChecklist()};
 ["cEq","cRisk","cSl","cRr"].forEach(id=>$(id).addEventListener("input",updateCalc));
 
+
+/* Click-to-zoom on any Library diagram (.ill-box) */
+$("tabLib").addEventListener("click",e=>{
+  const box=e.target.closest(".ill-box");
+  if(!box)return;
+  SFX.click();haptic("light");
+  const acc=box.closest("details.acc");
+  const title=acc&&acc.querySelector("summary")?acc.querySelector("summary").textContent:T("illCap");
+  $("illModalTitle").textContent=title;
+  const svg=box.querySelector("svg");
+  $("illModalSvg").innerHTML=svg?svg.outerHTML:"";
+  $("illModal").classList.remove("hide");
+});
+$("btnCloseIll").onclick=()=>{SFX.click();$("illModal").classList.add("hide")};
+$("illModal").onclick=e=>{if(e.target===$("illModal"))$("illModal").classList.add("hide")};
+
 /* Quick HUD & Settings Modal */
 $("btnLang").onclick=()=>{
   SFX.click();haptic("light");
@@ -4705,14 +5486,24 @@ $("btnTheme").onclick=()=>{
 $("btnSound").onclick=()=>{
   const anyOn=S.prefs.sfx||S.prefs.mus;
   if(anyOn){S.prefs.sfx=false;setMusic(false);toast(T("toastSoundOff"))}
-  else{S.prefs.sfx=true;syncAudioUI();saveState();SFX.click();toast(T("toastSoundOn"))}
+  else{S.prefs.sfx=true;setMusic(true);SFX.click();toast(T("toastSoundOn"))}
 };
 $("btnSet").onclick=()=>{SFX.click();syncAudioUI();$("setModal").classList.remove("hide")};
 $("btnCloseSet").onclick=()=>{SFX.click();$("setModal").classList.add("hide")};
 $("setModal").onclick=e=>{if(e.target===$("setModal"))$("setModal").classList.add("hide")};
 
 $("swSfx").onclick=()=>{S.prefs.sfx=!S.prefs.sfx;saveState();syncAudioUI();if(S.prefs.sfx)SFX.click()};
-$("swMus").onclick=()=>{setMusic(!S.prefs.mus)};
+$("swMus").onclick=()=>{setMusic(!S.prefs.mus);toast(S.prefs.mus?T("toastMusOn"):T("toastMusOff"))};
+$("btnPlayMus").onclick=()=>{SFX.click();setMusic(!S.prefs.mus);toast(S.prefs.mus?T("toastMusOn"):T("toastMusOff"))};
+$("btnMusVol").onclick=()=>{
+  SFX.click();
+  S.prefs.musVol=((S.prefs.musVol!=null?S.prefs.musVol:1)+1)%3;
+  saveState();
+  if(S.prefs.mus&&ac&&mg){
+    mg.gain.setTargetAtTime(MUS_VOLS[S.prefs.musVol],ac.currentTime,0.12);
+  }
+  syncAudioUI();
+};
 $("swVib").onclick=()=>{S.prefs.vib=!S.prefs.vib;saveState();syncAudioUI();if(S.prefs.vib)haptic("light")};
 $("btnSpeed").onclick=()=>{SFX.click();S.prefs.speed=S.prefs.speed==1?2:1;saveState();syncAudioUI()};
 $("btnThemeMode").onclick=()=>{
@@ -4742,6 +5533,7 @@ if(CapApp){
       if(S.prefs.lang){$("langGate").classList.add("hide");return}
       CapApp.exitApp();return;
     }
+    if(!$("illModal").classList.contains("hide")){$("illModal").classList.add("hide");return}
     if(!$("privModal").classList.contains("hide")){$("privModal").classList.add("hide");return}
     if(!$("questModal").classList.contains("hide")){$("questModal").classList.add("hide");return}
     if(!$("setModal").classList.contains("hide")){$("setModal").classList.add("hide");return}
@@ -4763,6 +5555,7 @@ window.addEventListener("resize",()=>draw(done&&shown>=cs.length&&!$("out").clas
 applyStaticText();
 applyTheme();
 syncAudioUI();
+armFirstGestureBgm();
 renderVsa();
 renderMs();
 renderKillZone();
