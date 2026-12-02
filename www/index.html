@@ -679,6 +679,74 @@ canvas{width:100%;height:305px;display:block;touch-action:none}
 }
 .home-foot a{color:var(--ac);font-weight:700;text-decoration:none;cursor:pointer}
 .ad-banner-pad{padding-bottom:calc(126px + env(safe-area-inset-bottom,0px))!important}
+/* v2.7 Clean Play Screen & Instant Result + Next Action */
+.shell{max-width:480px;padding-top:calc(6px + env(safe-area-inset-top,0px))}
+.hud{margin-bottom:6px}
+.brand-ico{width:30px;height:30px;border-radius:9px}
+.brand-t{font-size:15px}
+.xp-bar{width:112px;height:3.5px}
+.ico-btn{min-width:31px;height:31px;border-radius:9px;font-size:14px;padding:0 6px}
+.strip{gap:6px;margin-bottom:7px}
+.stat-pill{padding:5px 8px;border-radius:10px}
+.stat-v{font-size:13px}
+
+/* Keep Play screen compact & focused: hide top HUD & stats strip when playing so chart + buttons + result sit cleanly */
+.shell.in-play .hud,
+.shell.in-play .strip{display:none}
+.shell.in-play{padding-top:calc(6px + env(safe-area-inset-top,0px));padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+.play-bar{margin-bottom:6px;gap:6px}
+.back-btn{padding:5px 9px;border-radius:9px;font-size:12px}
+.play-mode-pill{padding:4px 9px;font-size:11px}
+.play-mini-hud{
+  display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:800;
+  font-variant-numeric:tabular-nums;color:var(--mut);
+}
+.play-mini-hud b{color:var(--tx)}
+
+#cvCard{padding:9px 10px;margin-bottom:7px;border-radius:14px}
+.card-head{margin-bottom:3px;gap:6px}
+.lesson{font-size:12.5px}
+.cf{font-size:10.5px;margin-top:1px}
+.chip-btn{padding:4px 7px;font-size:11px;border-radius:7px}
+.q{font-size:12.5px;line-height:1.32;margin:2px 0 6px}
+.hint-box{font-size:11.5px;line-height:1.38;padding:6px 8px;margin-bottom:6px}
+canvas{height:208px}
+.tap-tip{font-size:11.5px;padding:6px 8px;margin-top:6px}
+
+.risk-row{margin-bottom:6px;font-size:11.5px;gap:6px}
+.r-pill{padding:4px 8px;font-size:11.5px;border-radius:7px}
+.btns{gap:8px}
+.btn{font-size:15px;padding:12px 10px;border-radius:12px}
+
+/* Compact Result + Explanation + Next Button right below chart */
+.res-card{padding:10px 11px;margin-bottom:6px;border-radius:14px}
+.res-top{margin-bottom:4px;gap:6px}
+.res{font-size:15.5px}
+.pnl-tag{font-size:11.5px;padding:2px 8px}
+.price-move{font-size:11.5px;margin-bottom:5px}
+.ex{
+  font-size:12.5px;line-height:1.45;margin:4px 0;
+  max-height:112px;overflow-y:auto;padding-right:3px;
+}
+.ex-wr{font-size:12px;line-height:1.4;margin-top:5px;padding:6px 8px;max-height:74px;overflow-y:auto}
+.coach-tip{display:none}
+.unlock-box{margin-top:5px;padding:7px 8px;font-size:12px}
+.note{display:none}
+.res-actions{gap:7px;margin-top:8px}
+.res-actions .btn{padding:11px 10px;font-size:14px}
+.ad-cta{margin-top:6px;padding:8px 10px;font-size:12px;border-radius:10px}
+
+/* Cleaner Home Lobby: keep primary choices crisp without clutter */
+.home-sec{gap:9px}
+.mode-card{padding:13px 13px;border-radius:15px}
+.mode-ico{width:36px;height:36px;border-radius:11px;font-size:19px}
+.mode-name{font-size:15.5px}
+.mode-desc{font-size:12px;line-height:1.4;margin:4px 0 7px}
+.mode-perks{margin-bottom:7px;gap:4px}
+.perk{font-size:10.5px;padding:2px 6px}
+.mode-foot{padding-top:7px;font-size:12px}
+.home-kz{padding:8px 10px}
+
 
 
 
@@ -844,6 +912,10 @@ canvas{width:100%;height:305px;display:block;touch-action:none}
   <main id="tabPlay" class="hide">
     <div class="play-bar">
       <button class="back-btn" id="btnBackHome">← Trang chủ</button>
+      <div class="play-mini-hud">
+        <span id="miniEq">$10,000</span>
+        <span id="miniStr">🔥 0</span>
+      </div>
       <span class="play-mode-pill easy" id="playModePill">🟢 Dễ · Chơi thường</span>
     </div>
     <div class="endless-bar hide" id="endlessBar">
@@ -3126,8 +3198,13 @@ function animateEquity(target){
 }
 function renderEquityVal(val){
   const diff=val-10000, eqEl=$("stEq");
-  eqEl.textContent="$"+val.toLocaleString();
+  const txt="$"+val.toLocaleString();
+  eqEl.textContent=txt;
   eqEl.className="stat-v"+(diff>0?" pos":diff<0?" neg":"");
+  if($("miniEq")){
+    $("miniEq").textContent=txt;
+    $("miniEq").style.color=diff>0?"var(--up)":diff<0?"var(--dn)":"var(--tx)";
+  }
 }
 
 function build(l){
@@ -4042,6 +4119,7 @@ function finishRound(win,moveObj,sideLabel){
   $("choose").classList.add("hide");
   $("tapTip").classList.add("hide");
   $("out").classList.remove("hide");
+  requestAnimationFrame(()=>$("cvCard").scrollIntoView({behavior:"smooth",block:"start"}));
   $("pnlTag").className="pnl-tag "+(win?"win":"lose");
   $("pnlTag").textContent=(pnl>=0?"+$":"-$")+Math.abs(pnl).toLocaleString()+(xpGain?` · +${xpGain} XP`:"");
 
@@ -4231,7 +4309,9 @@ function updateHUD(skipEq){
   const stPill=$("stStrPill");
   stPill.classList.toggle("on-fire",S.streak>=3&&S.streak<5);
   stPill.classList.toggle("fever",S.streak>=5);
-  $("stStr").textContent=S.streak>=5?`⚡ ${S.streak} (×1.5)`:(S.streak>=3?`🔥 ${S.streak} COMBO`:`🔥 ${S.streak}`);
+  const sTxt=S.streak>=5?`⚡ ${S.streak} (×1.5)`:(S.streak>=3?`🔥 ${S.streak} COMBO`:`🔥 ${S.streak}`);
+  $("stStr").textContent=sTxt;
+  if($("miniStr"))$("miniStr").textContent=`🔥 ${S.streak}`;
   $("stProg").textContent=`${S.wins.length}/${L.length}`;
   $("segDeep").textContent=S.wins.length>=NEED?T("segDeepOpen"):T("segDeepLock")(S.wins.length,NEED);
   $("arBest").textContent=S.arenaBest.toLocaleString();
