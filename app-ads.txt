@@ -1,0 +1,3 @@
+# File xác minh quyền sở hữu quảng cáo Google AdMob (đặt tại gốc website của bạn: https://tenmien.com/app-ads.txt)
+# Thay pub-0000000000000000 bằng Publisher ID thật lấy trong trang quản trị Google AdMob.
+google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
